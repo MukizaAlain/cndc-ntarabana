@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award, Cross, Shield, Users } from 'lucide-react';
-import { PRIEST_LEADERS, SCHOOL_INFO } from '../data/schoolData';
+import { CURRENT_HEAD_LEADER, PAST_PRIEST_LEADERS, SCHOOL_INFO } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const StaffPage: React.FC = () => {
@@ -34,16 +34,14 @@ export const StaffPage: React.FC = () => {
             </div>
             <div>
               <span className="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-amber-300 text-[#0F2942]">
-                {t({ en: 'Current Head of School · 2026–Present', rw: 'Umuyobozi w’Ishuri · 2026–Kugeza ubu' })}
+                {t({ en: 'Current Head of School · ', rw: 'Umuyobozi w’Ishuri · ' })}
+                {t(CURRENT_HEAD_LEADER.period)}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2942] mt-2">
                 {t({ en: SCHOOL_INFO.currentHead, rw: SCHOOL_INFO.currentHeadRw })}
               </h2>
               <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">
-                {t({
-                  en: 'Appointed by the Diocese of Kabgayi to guide Collège Notre Dame Consolatrice de Ntarabana in academic excellence, discipline, and partnership with parents and the Government of Rwanda.',
-                  rw: 'Umuyobozi wa CNDC Ntarabana muri iki gihe, uteza imbere imyigire, ikinyabupfura, uburere bwa gikirisitu n’ubufatanye n’ababyeyi na Leta.',
-                })}
+                {t(CURRENT_HEAD_LEADER.roleNote)}
               </p>
             </div>
           </div>
@@ -55,61 +53,37 @@ export const StaffPage: React.FC = () => {
           </a>
         </div>
 
-        {/* Chronological Roster of Priests */}
+        {/* Chronological Roster of Past Principals */}
         <div>
           <div className="mb-6">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2942]">
               {t({
-                en: 'Priests Who Have Led CNDC Ntarabana (2009–Present)',
-                rw: 'Abapadiri Bayoboye CNDC Ntarabana (2009–Kugeza ubu)',
+                en: 'Former Principals (2009–2026)',
+                rw: 'Abapadiri Bayoboye Ishuri Mbere (2009–2026)',
               })}
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               {t({
-                en: 'Each leader contributed to academic quality, discipline, Christian values, stakeholder collaboration, and campus growth.',
-                rw: 'Buri muyobozi yagize uruhare mu iterambere ry’imyigire, discipline, indangagaciro za gikirisitu no kwagura inyubako z’ishuri.',
+                en: 'Successive leaders appointed by the Diocese of Kabgayi who built the school’s academic, moral, and physical foundations.',
+                rw: 'Abayobozi bakurikiranye mu kubaka umusingi w’ubumenyi, ikinyabupfura n’inyubako z’ishuri.',
               })}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PRIEST_LEADERS.map((leader, idx) => (
+            {PAST_PRIEST_LEADERS.map((leader, idx) => (
               <div
                 key={idx}
-                className={`rounded-2xl border p-6 shadow-xs transition ${
-                  leader.isCurrent
-                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
-                    : 'bg-white text-slate-800 border-slate-200'
-                }`}
+                className="rounded-2xl border p-6 shadow-xs transition bg-white text-slate-800 border-slate-200"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span
-                    className={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                      leader.isCurrent
-                        ? 'bg-[#D9A73E] text-[#091B2C]'
-                        : 'bg-slate-100 text-[#1E6B52]'
-                    }`}
-                  >
+                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-[#1E6B52]">
                     {t(leader.period)}
                   </span>
-                  <Award
-                    className={`w-5 h-5 ${leader.isCurrent ? 'text-[#D9A73E]' : 'text-slate-300'}`}
-                  />
+                  <Award className="w-5 h-5 text-slate-300" />
                 </div>
-                <h3
-                  className={`text-xl font-bold ${
-                    leader.isCurrent ? 'text-white' : 'text-[#0F2942]'
-                  }`}
-                >
-                  {leader.name}
-                </h3>
-                <p
-                  className={`text-sm mt-2 leading-relaxed ${
-                    leader.isCurrent ? 'text-slate-200' : 'text-slate-600'
-                  }`}
-                >
-                  {t(leader.title)}
-                </p>
+                <h3 className="text-xl font-bold text-[#0F2942]">{leader.name}</h3>
+                <p className="text-sm mt-2 leading-relaxed text-slate-600">{t(leader.roleNote)}</p>
               </div>
             ))}
           </div>

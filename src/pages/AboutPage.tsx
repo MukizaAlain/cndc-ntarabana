@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Cross, GraduationCap, Users } from 'lucide-react';
-import { HISTORY_SECTIONS, SCHOOL_INFO } from '../data/schoolData';
+import { HISTORY_SECTIONS } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const AboutPage: React.FC = () => {
@@ -12,32 +12,32 @@ export const AboutPage: React.FC = () => {
       year: 'Feb 2, 2009',
       rwYear: '2 Gashyantare 2009',
       text: {
-        en: 'Officially opened by the Diocese of Kabgayi with 120 students and the MPG combination.',
-        rw: 'Ishuri ryatangiye gukora ku mugaragaro riyobowe na Diyosezi ya Kabgayi rifite abanyeshuri 120 n’ishami rya MPG.',
+        en: 'Official founding (120 students · MPG).',
+        rw: 'Ishingwa ry’ishuri (abanyeshuri 120 · MPG).',
       },
     },
     {
       year: 'Feb 3, 2010',
       rwYear: '3 Gashyantare 2010',
       text: {
-        en: 'Became a Government-Aided school by contract to strengthen educational quality and capacity.',
-        rw: 'Ryabaye ishuri rifashwa na Leta ku bw’amasezerano mu rwego rwo kongera ireme ry’uburezi n’ubushobozi.',
+        en: 'Government-aided agreement signed.',
+        rw: 'Amasezerano y’ubufatanye na Leta.',
       },
     },
     {
       year: '2018 & 2022',
       rwYear: '2018 & 2022',
       text: {
-        en: 'Expanded academic combinations with MEG (2018) and MCB (2022).',
-        rw: 'Ryaguye amashami ritangiza MEG (2018) na MCB (2022).',
+        en: 'MEG (2018) and MCB (2022) launched.',
+        rw: 'Hatangijwe MEG (2018) na MCB (2022).',
       },
     },
     {
-      year: '2025/2026 – 2026/2027',
-      rwYear: '2025/2026 – 2026/2027',
+      year: '2025/2026',
+      rwYear: '2025/2026',
       text: {
-        en: 'Adopted Maths & Science Learning Pathways (Stream I & II), serving 476 students under Father André Mbarushimana.',
-        rw: 'Hatangiye Learning Pathways (Stream I & II), ubu ishuri rirera abanyeshuri 476 riyobowe na Padiri André Mbarushimana.',
+        en: 'Learning Pathways (Stream I & II) introduced.',
+        rw: 'Hatangijwe Learning Pathways (Stream I & II).',
       },
     },
   ];
@@ -65,41 +65,41 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Core Pillars */}
+      {/* Core Values */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
-          <Cross className="w-6 h-6 text-[#C8962E] mb-3" />
-          <h2 className="text-lg font-bold text-[#0F2942]">
-            {t({ en: 'Catholic Identity & Diocese', rw: 'Ishuri rya Diyosezi ya Kabgayi' })}
-          </h2>
-          <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-            {t({
-              en: 'Owned by the Catholic Church (Diocese of Kabgayi) and continuously led by priests since 2009.',
-              rw: 'Ryashinzwe kandi riyoborwa n’abapadiri ba Diyosezi ya Kabgayi kuva mu mwaka wa 2009.',
-            })}
-          </p>
-        </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
           <GraduationCap className="w-6 h-6 text-[#1E6B52] mb-3" />
           <h2 className="text-lg font-bold text-[#0F2942]">
-            {t({ en: 'Vision & Mission', rw: 'Icyerekezo n’Intego' })}
+            {t({ en: 'Knowledge · Ubumenyi', rw: 'Ubumenyi (Knowledge)' })}
           </h2>
           <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
             {t({
-              en: 'To provide sound upbringing and solid knowledge so the school shines and illuminates in learning, discipline, and development.',
-              rw: 'Gutanga uburere n’ubumenyi buhamye, duharanira ko ishuri ribengerana kandi rikamurika mu bumenyi, uburere n’iterambere.',
+              en: 'Rigorous Advanced Level instruction in mathematics, physical and life sciences, geography, and economics.',
+              rw: 'Imyigire ifite ireme mu mibare, siyansi, ubumenyi bw’isi n’ubukungu mu cyiciro cya kabiri.',
             })}
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
           <Users className="w-6 h-6 text-[#0F2942] mb-3" />
           <h2 className="text-lg font-bold text-[#0F2942]">
-            {t({ en: '476 Mixed Boarding Students', rw: 'Abanyeshuri 476 (Icumbi)' })}
+            {t({ en: 'Discipline · Uburere', rw: 'Uburere (Discipline)' })}
           </h2>
           <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
             {t({
-              en: `Grown from ${SCHOOL_INFO.studentsInitial} students in 2009 to ${SCHOOL_INFO.studentsTotal} students today (${SCHOOL_INFO.studentsGirls} girls and ${SCHOOL_INFO.studentsBoys} boys).`,
-              rw: `Ryavuye ku bana ${SCHOOL_INFO.studentsInitial} mu 2009 ubu rirera abanyeshuri ${SCHOOL_INFO.studentsTotal} (abakobwa ${SCHOOL_INFO.studentsGirls} n’abahungu ${SCHOOL_INFO.studentsBoys}).`,
+              en: 'Consistent personal responsibility, mutual respect, and structured boarding habits that prepare students for life.',
+              rw: 'Ikinyabupfura, ubwubahane n’imikorere myiza mu kigo bitegura umunyeshuri mu buzima.',
+            })}
+          </p>
+        </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+          <Cross className="w-6 h-6 text-[#C8962E] mb-3" />
+          <h2 className="text-lg font-bold text-[#0F2942]">
+            {t({ en: 'Faith · Ukwemera', rw: 'Ukwemera (Faith)' })}
+          </h2>
+          <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            {t({
+              en: 'Catholic moral values and spiritual formation rooted in the mission of the Diocese of Kabgayi.',
+              rw: 'Indangagaciro za gikirisitu n’uburere bw’umutima bishingiye ku butumwa bwa Diyosezi ya Kabgayi.',
             })}
           </p>
         </div>

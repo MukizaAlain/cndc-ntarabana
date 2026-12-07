@@ -118,12 +118,12 @@ export const ContactPage: React.FC = () => {
 
           <div className="bg-[#0F2942] text-white rounded-2xl p-6 space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[#D9A73E]">
-              {t({ en: 'Directions · Muhanga District', rw: 'Icyerekezo · Akarere ka Muhanga' })}
+              {t({ en: 'Campus Visits', rw: 'Gusura Ikigo' })}
             </p>
             <p className="text-sm text-slate-200 leading-relaxed">
               {t({
-                en: 'Located in Rongi Sector, Muhanga District, Southern Province, Rwanda. Call 0783 452 932 prior to visiting for campus directions and appointment scheduling.',
-                rw: 'Ishuri riherereye mu Murenge wa Rongi, Akarere ka Muhanga, Intara y’Amajyepfo. Hamagara 0783 452 932 mbere yo gusura ikigo.',
+                en: 'Parents, prospective students, and partners are encouraged to call ahead to schedule campus visits or admissions appointments.',
+                rw: 'Ababyeyi, abanyeshuri n’abafatanyabikorwa bashishikarizwa guhamagara mbere kugira ngo bategurirwe gahunda yo gusura ikigo.',
               })}
             </p>
           </div>

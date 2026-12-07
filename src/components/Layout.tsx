@@ -9,7 +9,6 @@ import {
   Heart,
   Sparkles,
   ArrowRight,
-  Cross,
 } from 'lucide-react';
 import { SchoolCrest } from './SchoolCrest';
 import { SCHOOL_INFO, UI_TEXT } from '../data/schoolData';
@@ -110,10 +109,6 @@ export const Layout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300">
-              <Cross className="w-3 h-3 text-[#D9A73E]" />
-              {t(UI_TEXT.topBar.dioceseLabel)}
-            </span>
             <button
               type="button"
               onClick={() => setLang(lang === 'en' ? 'rw' : 'en')}
@@ -310,12 +305,6 @@ export const Layout: React.FC = () => {
               </div>
               <div className="pt-1 text-xs text-slate-400">
                 <p>{t(SCHOOL_INFO.ownership)}</p>
-                <p className="mt-1">
-                  {t({
-                    en: `Head of School: ${SCHOOL_INFO.currentHead}`,
-                    rw: `Umuyobozi w’Ishuri: ${SCHOOL_INFO.currentHeadRw}`,
-                  })}
-                </p>
               </div>
             </div>
           </div>

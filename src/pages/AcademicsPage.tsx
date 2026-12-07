@@ -59,60 +59,45 @@ export const AcademicsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 space-y-2">
+              <div className="mt-6 pt-4 border-t border-slate-100">
                 <p className="text-xs text-slate-600 leading-relaxed">{t(prog.cohortInfo)}</p>
-                <p className="text-xs font-semibold text-[#0F2942]">{t(prog.feeNote)}</p>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Academic Evolution Overview */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs grid md:grid-cols-2 gap-8 items-center">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E6B52]">
-              <Layers className="w-4 h-4" />
-              <span>{t({ en: 'Curriculum Transition (2009–2027)', rw: 'Imiterere y’Amashami (2009–2027)' })}</span>
-            </div>
-            <h2 className="text-2xl font-bold text-[#0F2942]">
-              {t({
-                en: 'From MPG, MEG & MCB to Rwanda’s Learning Pathways',
-                rw: 'Kuva kuri MPG, MEG na MCB kugera kuri Learning Pathways',
-              })}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {t({
-                en: 'CNDC Ntarabana launched with MPG in 2009, added MEG in 2018, and introduced MCB in 2022. Under Rwanda’s 2025/2026 national Learning Pathways reform, students now study Maths & Science Stream One or Stream Two in S4 and S5, while S6 completes the established MPG, MEG, and MCB cohorts in 2026/2027.',
-                rw: 'CNDC Ntarabana yatangiranye na MPG mu 2009, yongeraho MEG mu 2018, na MCB mu 2022. Muri gahunda nshya ya Learning Pathways yatangiye mu 2025/2026, abanyeshuri ba S4 na S5 biga Maths & Science (Stream I na Stream II), mu gihe aba S6 basoza MPG, MEG na MCB muri 2026/2027.',
-              })}
-            </p>
+        {/* 2026/2027 Class & Cohort Matrix */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E6B52]">
+            <Layers className="w-4 h-4" />
+            <span>{t({ en: '2026/2027 Class Breakdown', rw: 'Imiterere y’Imyaka muri 2026/2027' })}</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-xl bg-[#FAF8F3] border border-slate-200 p-4">
-              <p className="text-xs font-bold text-slate-500 uppercase">S4 & S5 (2026/2027)</p>
+              <p className="text-xs font-bold text-[#1E6B52] uppercase">Senior 4 (S4)</p>
               <p className="font-heading text-lg font-bold text-[#0F2942] mt-1">
                 {t({ en: 'Learning Pathways', rw: 'Learning Pathways' })}
               </p>
-              <p className="text-xs text-slate-600 mt-1">Stream I & Stream II</p>
+              <p className="text-xs text-slate-600 mt-1">
+                {t({ en: 'Maths & Science Stream I and Stream II', rw: 'Maths & Science Stream I na Stream II' })}
+              </p>
             </div>
             <div className="rounded-xl bg-[#FAF8F3] border border-slate-200 p-4">
-              <p className="text-xs font-bold text-slate-500 uppercase">S6 (2026/2027)</p>
+              <p className="text-xs font-bold text-[#1E6B52] uppercase">Senior 5 (S5)</p>
+              <p className="font-heading text-lg font-bold text-[#0F2942] mt-1">
+                {t({ en: 'Learning Pathways', rw: 'Learning Pathways' })}
+              </p>
+              <p className="text-xs text-slate-600 mt-1">
+                {t({ en: '2025/2026 pioneering pathway cohort', rw: 'Icyiciro cyatangije gahunda ya 2025/2026' })}
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#FAF8F3] border border-slate-200 p-4">
+              <p className="text-xs font-bold text-[#C8962E] uppercase">Senior 6 (S6)</p>
               <p className="font-heading text-lg font-bold text-[#0F2942] mt-1">
                 MPG · MEG · MCB
               </p>
               <p className="text-xs text-slate-600 mt-1">
-                {t({ en: 'Final Legacy Cohort', rw: 'Icyiciro cyo Gusoza' })}
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#FAF8F3] border border-slate-200 p-4 sm:col-span-2">
-              <p className="text-xs font-bold text-slate-500 uppercase">
-                {t({ en: 'Student Body Composition', rw: 'Umubare w’Abanyeshuri' })}
-              </p>
-              <p className="text-sm font-semibold text-[#0F2942] mt-1">
-                {t({
-                  en: '476 Boarding Students: 252 Girls & 224 Boys (Mixed School)',
-                  rw: 'Abanyeshuri 476 biga baba mu kigo: Abakobwa 252 n’Abahungu 224',
-                })}
+                {t({ en: 'Final national exam cohort for legacy combinations', rw: 'Icyiciro cya nyuma gisoza izi combinations' })}
               </p>
             </div>
           </div>

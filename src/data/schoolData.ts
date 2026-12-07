@@ -5,7 +5,7 @@ export type Bilingual<T = string> = Record<Lang, T>;
 export interface PriestLeader {
   period: Bilingual;
   name: string;
-  title: Bilingual;
+  roleNote: Bilingual;
   isCurrent?: boolean;
 }
 
@@ -16,7 +16,6 @@ export interface AcademicProgram {
   shortDesc: Bilingual;
   subjects: Bilingual<string[]>;
   cohortInfo: Bilingual;
-  feeNote: Bilingual;
   accent: 'navy' | 'emerald' | 'gold';
 }
 
@@ -58,8 +57,8 @@ export interface GalleryItem {
   category: Bilingual;
   caption: Bilingual;
   mediaVariant: 'campus' | 'science' | 'library' | 'boarding' | 'chapel' | 'sports' | 'students';
-  imageSrc?: string;
-  imageAlt?: Bilingual;
+  imageSrc: string;
+  imageAlt: Bilingual;
 }
 
 export interface ReviewItem {
@@ -100,7 +99,7 @@ export const SCHOOL_INFO = {
   },
   schoolType: {
     en: 'Mixed Boarding · Advanced Level (S4–S6)',
-    rw: 'Ishuri Rihuriweho (Abahungu n’Abakobwa) · Icumbi · Icyiciro cya Kabiri (S4–S6)',
+    rw: 'Abahungu n’Abakobwa · Icumbi · Icyiciro cya Kabiri (S4–S6)',
   },
   motto: 'Surge Illuminare',
   valuesLine: {
@@ -128,23 +127,19 @@ export const UI_TEXT = {
     contact: { en: 'Contact', rw: 'Twandikire' },
   },
   topBar: {
-    dioceseLabel: {
-      en: 'Diocese of Kabgayi · Government-Aided Boarding School',
-      rw: 'Diyosezi ya Kabgayi · Ishuri Rifashwa na Leta (Icumbi)',
-    },
     switchLabel: { en: 'Kinyarwanda', rw: 'English' },
   },
   hero: {
     eyebrow: {
-      en: 'DIOCESE OF KABGAYI · EST. 2009 · MUHANGA, RWANDA',
-      rw: 'DIYOSEZI YA KABGAYI · RYASHINZWE 2009 · MUHANGA, RWANDA',
+      en: 'DIOCESE OF KABGAYI · EST. 2009',
+      rw: 'DIYOSEZI YA KABGAYI · RYASHINZWE 2009',
     },
     title: {
       en: 'Welcome to CNDC Ntarabana',
       rw: 'Ikaze muri CNDC Ntarabana',
     },
     subtitle: {
-      en: 'Collège Notre Dame Consolatrice de Ntarabana — a Catholic, government-aided mixed boarding Advanced Level school forming capable young women and men rooted in science, discipline, and Christian values.',
+      en: 'Collège Notre Dame Consolatrice de Ntarabana — a Catholic, government-aided mixed boarding Advanced Level school forming capable young women and men in science, discipline, and Christian values.',
       rw: 'Collège Notre Dame Consolatrice de Ntarabana — ishuri ry’icyiciro cya kabiri ry’abakobwa n’abahungu biga baba mu kigo, ryashinzwe na Diyosezi ya Kabgayi rikaba rifatanya na Leta gutanga ubumenyi buhamye, uburere n’indangagaciro za gikirisitu.',
     },
     ctaExplore: { en: 'Explore the School', rw: 'Menya Ishuri' },
@@ -156,25 +151,25 @@ export const UI_TEXT = {
     },
   },
   stats: {
-    sectionTitle: {
-      en: 'Our School in Numbers',
-      rw: 'Ishuri mu Mibare',
-    },
     students: { en: 'Students Enrolled', rw: 'Abanyeshuri Biga' },
-    studentsDetail: { en: '252 Girls · 224 Boys (from 120 in 2009)', rw: 'Abakobwa 252 · Abahungu 224 (kuva ku 120 mu 2009)' },
-    years: { en: 'Years of Formation', rw: 'Imyaka y’Uburere' },
-    yearsDetail: { en: 'Founded February 2, 2009', rw: 'Ryatangiye 2 Gashyantare 2009' },
-    pathways: { en: 'Science Learning Streams', rw: 'Amashami ya Siyansi' },
-    pathwaysDetail: { en: 'Stream I & II + S6 MPG, MEG, MCB', rw: 'Stream I & II + S6 MPG, MEG, MCB' },
-    classes: { en: 'Advanced Level Years', rw: 'Imyaka y’Icyiciro cya Kabiri' },
+    studentsDetail: { en: '252 Girls · 224 Boys', rw: 'Abakobwa 252 · Abahungu 224' },
+    years: { en: 'Years of Service', rw: 'Imyaka y’Uburere' },
+    yearsDetail: { en: 'Grown from 120 pioneers in 2009', rw: 'Kuva ku banyeshuri 120 mu 2009' },
+    pathways: { en: 'Science Streams', rw: 'Amashami ya Siyansi' },
+    pathwaysDetail: { en: 'Maths & Science Stream I & II', rw: 'Stream I na Stream II' },
+    classes: { en: 'A-Level Classes', rw: 'Imyaka y’Icyiciro cya 2' },
     classesDetail: { en: 'Senior 4, Senior 5 & Senior 6', rw: 'Umwaka wa 4, wa 5 n’uwa 6' },
   },
   home: {
     programsEyebrow: { en: 'ACADEMIC EXCELLENCE', rw: 'IREME RY’UBUREZI' },
     programsTitle: { en: 'Advanced Level Programs & Learning Pathways', rw: 'Amashami n’Imyigire (Learning Pathways)' },
     programsSubtitle: {
-      en: 'Following Rwanda’s 2025/2026 Learning Pathways reform alongside our concluding 2026/2027 Senior 6 cohorts in MPG, MEG, and MCB.',
-      rw: 'Ishuri rikurikiza gahunda y’uburezi ya Learning Pathways yatangiye mu 2025/2026, hamwe n’amasomo asoza umwaka wa gatandatu (MPG, MEG, MCB) muri 2026/2027.',
+      en: 'Structured around Rwanda’s Learning Pathways alongside our concluding Senior 6 subject combinations.',
+      rw: 'Amashami ya Learning Pathways hamwe n’amasomo asoza umwaka wa gatandatu (S6).',
+    },
+    sharedFeeNote: {
+      en: 'Government-aided boarding school · Contact administration at 0783 452 932 for official term fees.',
+      rw: 'Ishuri rifashwa na Leta (Icumbi) · Hamagara ubuyobozi kuri 0783 452 932 umenye amafaranga y’igihembwe.',
     },
     learnMore: { en: 'Learn more', rw: 'Soma birambuye' },
     viewAllAcademics: { en: 'Explore Full Curriculum & Admissions', rw: 'Reba Amasomo Yuzuye & Kwiyandikisha' },
@@ -186,18 +181,18 @@ export const UI_TEXT = {
     docsTitle: { en: 'Documents & School Notices', rw: 'Inyandiko n’Amatangazo' },
     viewDoc: { en: 'View', rw: 'Reba' },
     voicesEyebrow: { en: 'COMMUNITY VOICES', rw: 'IBITEKEREZO BY’UMURYANGO W’ISHURI' },
-    voicesTitle: { en: 'Parents, Alumni & Community Reflections', rw: 'Ijambo ry’Ababyeyi, Abanyuze mu Ishuri n’Abafatanyabikorwa' },
+    voicesTitle: { en: 'Parents, Alumni & Community Reflections', rw: 'Ijambo ry’Umuryango w’Ishuri' },
     shareReview: { en: 'Share My Review', rw: 'Tanga Igitekerezo' },
   },
   popup: {
     badge: { en: '2026/2027 Academic Notice', rw: 'Itangazo ry’Umwaka wa 2026/2027' },
     title: {
-      en: '2026/2027 Learning Pathways & Admissions Open for Inquiries',
-      rw: 'Umwaka w’Amashuri 2026/2027: Learning Pathways & Kwakira Ibibazo',
+      en: 'Admissions & Learning Pathways Inquiries Open',
+      rw: 'Kwakira Ibibazo ku Mashami & Kwiyandikisha 2026/2027',
     },
     body: {
-      en: 'CNDC Ntarabana welcomes inquiries for Senior 4–6 Maths & Science Learning Pathways (Stream I: Physics–Chemistry–Biology–Math; Stream II: Physics–Geography–Economics–Math) while our Senior 6 class completes MPG, MEG, and MCB under Father André Mbarushimana.',
-      rw: 'CNDC Ntarabana iha ikaze abifuza kumenya amakuru kuri gahunda ya Maths & Science (Stream I na Stream II) mu mwaka wa 2026/2027, mu gihe abanyeshuri bo mu wa gatandatu basoza amashami ya MPG, MEG na MCB bayobowe na Padiri André Mbarushimana.',
+      en: 'Inquire about Senior 4–6 placement, transfers, and official boarding fees in our Maths & Science Learning Pathways.',
+      rw: 'Baza amakuru ajyanye no kwiyandikisha muri S4–S6, kwimura ikigo, cyangwa amafaranga y’igihembwe mu mashami ya Maths & Science.',
     },
     ctaPrimary: { en: 'View Academic Programs', rw: 'Reba Amashami' },
     ctaContact: { en: 'Call 0783 452 932', rw: 'Hamagara 0783 452 932' },
@@ -205,16 +200,14 @@ export const UI_TEXT = {
   },
   footer: {
     description: {
-      en: 'A Catholic, government-aided mixed boarding Advanced Level school in Rongi Sector, Muhanga District, Diocese of Kabgayi — shining in knowledge, discipline, and Christian values since 2009.',
-      rw: 'Ishuri ry’abakobwa n’abahungu biga baba mu kigo mu cyiciro cya kabiri (S4–S6), ryashinzwe na Diyosezi ya Kabgayi mu Murenge wa Rongi, Akarere ka Muhanga, rikaba rifatanya na Leta kuva mu 2010.',
+      en: 'Catholic, government-aided mixed boarding Advanced Level school in Rongi Sector, Muhanga District — shining in knowledge, discipline, and faith since 2009.',
+      rw: 'Ishuri rya Kiliziya Gatolika rifatanya na Leta mu cyiciro cya kabiri (S4–S6), mu Murenge wa Rongi, Akarere ka Muhanga kuva mu 2009.',
     },
     quickLinks: { en: 'Quick Links', rw: 'Ibyihuse' },
     contactTitle: { en: 'Contact & Location', rw: 'Aho Duherereye' },
-    phoneLabel: { en: 'Administration Phone', rw: 'Telefoni y’Ubuyobozi' },
-    ownershipLabel: { en: 'Diocese & Status', rw: 'Nyir’ishuri & Imikorere' },
     copyright: {
-      en: 'Collège Notre Dame Consolatrice de Ntarabana (CNDC Ntarabana). All rights reserved.',
-      rw: 'Collège Notre Dame Consolatrice de Ntarabana (CNDC Ntarabana). Uburenganzira bwose burarinzwe.',
+      en: 'Collège Notre Dame Consolatrice de Ntarabana. All rights reserved.',
+      rw: 'Collège Notre Dame Consolatrice de Ntarabana. Uburenganzira bwose burarinzwe.',
     },
     designedWith: {
       en: 'Designed with ♥ for CNDC Ntarabana',
@@ -223,55 +216,56 @@ export const UI_TEXT = {
   },
 };
 
-export const PRIEST_LEADERS: PriestLeader[] = [
+export const CURRENT_HEAD_LEADER: PriestLeader = {
+  period: { en: '2026 – Present', rw: '2026 – Kugeza ubu' },
+  name: 'Father André Mbarushimana',
+  roleNote: {
+    en: 'Appointed by the Diocese of Kabgayi to lead CNDC Ntarabana in academic excellence, discipline, Christian formation, and partnership with parents and the Government of Rwanda.',
+    rw: 'Umuyobozi w’ishuri muri iki gihe, uteza imbere imyigire, ikinyabupfura, uburere bwa gikirisitu n’ubufatanye n’ababyeyi na Leta.',
+  },
+  isCurrent: true,
+};
+
+export const PAST_PRIEST_LEADERS: PriestLeader[] = [
   {
     period: { en: '2009 – 2011', rw: '2009 – 2011' },
     name: 'Father Bernard Hategekimana',
-    title: {
-      en: 'Founding Principal (Padiri Bernard Hategekimana) — Guided the opening of the school in Feb 2009 and the 2010 government-aided contract.',
-      rw: 'Padiri Bernard Hategekimana — Umuyobozi wa mbere watangije ishuri muri Gashyantare 2009 n’amasezerano na Leta mu 2010.',
+    roleNote: {
+      en: 'Founding Principal — Guided the February 2009 opening and the 2010 government-aided partnership agreement.',
+      rw: 'Umuyobozi wa mbere watangije ishuri muri Gashyantare 2009 n’amasezerano na Leta mu 2010.',
     },
   },
   {
     period: { en: '2011 – 2018', rw: '2011 – 2018' },
     name: 'Father Emmanuel Nzamurambaho',
-    title: {
-      en: 'Principal (Padiri Emmanuel Nzamurambaho) — Consolidated academic standards, campus growth, and the launch of MEG in 2018.',
-      rw: 'Padiri Emmanuel Nzamurambaho — Yateje imbere ireme ry’imyigire, inyubako z’ishuri n’itangizwa rya MEG mu 2018.',
+    roleNote: {
+      en: 'Consolidated academic standards, expanded campus infrastructure, and oversaw the launch of MEG in 2018.',
+      rw: 'Yateje imbere ireme ry’imyigire, inyubako z’ishuri n’itangizwa rya MEG mu 2018.',
     },
   },
   {
     period: { en: '2019 – 2020', rw: '2019 – 2020' },
     name: 'Father René Mupenzi Marie Rudahunga',
-    title: {
-      en: 'Principal (Padiri Rudahunga René Mupenzi Marie) — Strengthened discipline and Christian formation.',
-      rw: 'Padiri Rudahunga René Mupenzi Marie — Yashimangiye ikinyabupfura n’uburere bwa gikirisitu.',
+    roleNote: {
+      en: 'Strengthened student discipline, pastoral care, and Christian character formation.',
+      rw: 'Yashimangiye ikinyabupfura n’uburere bwa gikirisitu mu banyeshuri.',
     },
   },
   {
     period: { en: '2020', rw: '2020' },
     name: 'Father Jean Baptiste Habimfura',
-    title: {
-      en: 'Principal (Padiri Jean Baptiste Habimfura) — Led the school community during 2020.',
-      rw: 'Padiri Jean Baptiste Habimfura — Yayoboye umuryango w’ishuri mu mwaka wa 2020.',
+    roleNote: {
+      en: 'Stewarded school operations and community continuity during 2020.',
+      rw: 'Yayoboye imikorere y’ishuri n’umuryango waryo mu mwaka wa 2020.',
     },
   },
   {
     period: { en: '2020 – 2026', rw: '2020 – 2026' },
     name: 'Father Jean de Dieu Ngaboyamahina',
-    title: {
-      en: 'Principal (Padiri Jean de Dieu Ngaboyamahina) — Oversaw the launch of MCB (2022) and transition to the 2025/2026 Learning Pathways.',
-      rw: 'Padiri Jean de Dieu Ngaboyamahina — Yayoboye itangizwa rya MCB (2022) n’ishyirwa mu bikorwa rya Learning Pathways muri 2025/2026.',
+    roleNote: {
+      en: 'Oversaw the launch of MCB (2022) and the 2025/2026 adoption of Maths & Science Learning Pathways.',
+      rw: 'Yayoboye itangizwa rya MCB (2022) n’ishyirwa mu bikorwa rya Learning Pathways muri 2025/2026.',
     },
-  },
-  {
-    period: { en: '2026 – Present', rw: '2026 – Kugeza ubu' },
-    name: 'Father André Mbarushimana',
-    title: {
-      en: 'Current Head of School (Padiri André Mbarushimana) — Leading CNDC Ntarabana into its 2026/2027 chapter of science excellence and holistic education.',
-      rw: 'Padiri André Mbarushimana — Umuyobozi w’ishuri muri iki gihe, ukomeza guteza imbere siyansi, discipline n’uburere bwuzuye.',
-    },
-    isCurrent: true,
   },
 ];
 
@@ -281,23 +275,19 @@ export const ACADEMIC_PROGRAMS: AcademicProgram[] = [
     badge: { en: 'Learning Pathway · S4 & S5', rw: 'Learning Pathway · S4 & S5' },
     title: {
       en: 'Maths & Science — Stream One',
-      rw: 'Maths & Science — Icyiciro cya Mbere (Stream I)',
+      rw: 'Maths & Science — Stream I',
     },
     shortDesc: {
-      en: 'Core natural and physical sciences pathway preparing students for medicine, engineering, biotechnology, and pure sciences.',
-      rw: 'Ishami rya siyansi n’imibare ritegura abanyeshuri mu buganga, ubwubatsi bw’ikoranabuhanga, ibinyabuzima n’ubumenyi shingiro.',
+      en: 'Natural and physical sciences pathway preparing students for medicine, engineering, biotechnology, and pure sciences.',
+      rw: 'Ishami rya siyansi n’imibare ritegura abanyeshuri mu buganga, ubwubatsi bw’ikoranabuhanga n’ubumenyi shingiro.',
     },
     subjects: {
       en: ['Mathematics', 'Physics', 'Chemistry', 'Biology'],
       rw: ['Imibare (Mathematics)', 'Ubugenge (Physics)', 'Ubutabire (Chemistry)', 'Ibinyabuzima (Biology)'],
     },
     cohortInfo: {
-      en: 'Introduced under the 2025/2026 Rwanda Learning Pathways reform; active in Senior 4 and Senior 5 during 2026/2027.',
-      rw: 'Ryatangijwe muri gahunda ya Learning Pathways 2025/2026; ubu riri mu mwaka wa 4 n’uwa 5 muri 2026/2027.',
-    },
-    feeNote: {
-      en: 'Government-Aided Boarding · Contact 0783 452 932 for official term fees',
-      rw: 'Ishuri rifashwa na Leta (Icumbi) · Hamagara 0783 452 932 umenye amafaranga y’igihembwe',
+      en: 'Active in Senior 4 and Senior 5 (2026/2027) under the 2025/2026 national Learning Pathways curriculum.',
+      rw: 'Riri muri S4 na S5 mu mwaka wa 2026/2027 muri gahunda ya Learning Pathways yatangiye mu 2025/2026.',
     },
     accent: 'emerald',
   },
@@ -306,56 +296,48 @@ export const ACADEMIC_PROGRAMS: AcademicProgram[] = [
     badge: { en: 'Learning Pathway · S4 & S5', rw: 'Learning Pathway · S4 & S5' },
     title: {
       en: 'Maths & Science — Stream Two',
-      rw: 'Maths & Science — Icyiciro cya Kabiri (Stream II)',
+      rw: 'Maths & Science — Stream II',
     },
     shortDesc: {
-      en: 'Applied quantitative and earth-sciences pathway combining mathematics and physics with geography and economics.',
-      rw: 'Ishami rihuza imibare n’ubugenge hamwe n’ubumenyi bw’isi n’ubukungu mu gutegura abahanga mu igenamigambi n’ikoranabuhanga.',
+      en: 'Quantitative and earth-sciences pathway pairing mathematics and physics with geography and economics.',
+      rw: 'Ishami rihuza imibare n’ubugenge hamwe n’ubumenyi bw’isi n’ubukungu mu gutegura abahanga mu igenamigambi.',
     },
     subjects: {
       en: ['Mathematics', 'Physics', 'Geography', 'Economics'],
       rw: ['Imibare (Mathematics)', 'Ubugenge (Physics)', 'Ubumenyi bw’Isi (Geography)', 'Ubukungu (Economics)'],
     },
     cohortInfo: {
-      en: 'Introduced under the 2025/2026 Rwanda Learning Pathways reform; active in Senior 4 and Senior 5 during 2026/2027.',
-      rw: 'Ryatangijwe muri gahunda ya Learning Pathways 2025/2026; ubu riri mu mwaka wa 4 n’uwa 5 muri 2026/2027.',
-    },
-    feeNote: {
-      en: 'Government-Aided Boarding · Contact 0783 452 932 for official term fees',
-      rw: 'Ishuri rifashwa na Leta (Icumbi) · Hamagara 0783 452 932 umenye amafaranga y’igihembwe',
+      en: 'Equips S4 and S5 learners for economics, statistics, environmental science, and engineering careers.',
+      rw: 'Ritegura abanyeshuri ba S4 na S5 mu bukungu, ibarurishamibare, ubumenyi bw’ibidukikije n’ikoranabuhanga.',
     },
     accent: 'navy',
   },
   {
     id: 'legacy-s6',
-    badge: { en: 'Legacy Combinations · S6 (2026/2027)', rw: 'Amashami Asoza · S6 (2026/2027)' },
+    badge: { en: 'Concluding Cohort · S6', rw: 'Icyiciro Gisoza · S6' },
     title: {
-      en: 'MPG · MEG · MCB Senior 6 Cohort',
-      rw: 'MPG · MEG · MCB (Umwaka wa Gatandatu)',
+      en: 'MPG · MEG · MCB (Senior 6)',
+      rw: 'MPG · MEG · MCB (Umwaka wa 6)',
     },
     shortDesc: {
-      en: 'Our founding and established combinations—MPG (2009), MEG (2018), and MCB (2022)—completing Senior 6 in 2026/2027.',
-      rw: 'Amashami yakurikiranye mu mateka y’ishuri—MPG (2009), MEG (2018), na MCB (2022)—asoza umwaka wa 6 muri 2026/2027.',
+      en: 'Our established combinations—MPG (2009), MEG (2018), and MCB (2022)—completing Senior 6 in 2026/2027.',
+      rw: 'Amashami yakurikiranye mu mateka y’ishuri—MPG (2009), MEG (2018), na MCB (2022)—asoza S6 muri 2026/2027.',
     },
     subjects: {
       en: [
-        'MPG: Maths · Physics · Geography (Est. 2009)',
-        'MEG: Maths · Economics · Geography (Est. 2018)',
-        'MCB: Maths · Chemistry · Biology (Est. 2022)',
+        'MPG: Maths · Physics · Geography',
+        'MEG: Maths · Economics · Geography',
+        'MCB: Maths · Chemistry · Biology',
       ],
       rw: [
-        'MPG: Imibare · Ubugenge · Ubumenyi bw’Isi (2009)',
-        'MEG: Imibare · Ubukungu · Ubumenyi bw’Isi (2018)',
-        'MCB: Imibare · Ubutabire · Ibinyabuzima (2022)',
+        'MPG: Imibare · Ubugenge · Ubumenyi bw’Isi',
+        'MEG: Imibare · Ubukungu · Ubumenyi bw’Isi',
+        'MCB: Imibare · Ubutabire · Ibinyabuzima',
       ],
     },
     cohortInfo: {
-      en: 'Completing the final Senior 6 national examination cycle before full Learning Pathways transition.',
-      rw: 'Abanyeshuri basoza icyiciro cya gatandatu (S6) muri izi combinations mbere y’uko Learning Pathways zihariye imyaka yose.',
-    },
-    feeNote: {
-      en: 'Government-Aided Boarding · Contact 0783 452 932 for official term fees',
-      rw: 'Ishuri rifashwa na Leta (Icumbi) · Hamagara 0783 452 932 umenye amafaranga y’igihembwe',
+      en: 'Final Senior 6 national examination cohort as the school completes its transition to Learning Pathways.',
+      rw: 'Abanyeshuri ba nyuma basoza S6 muri izi combinations mbere y’uko Learning Pathways zihariye imyaka yose.',
     },
     accent: 'gold',
   },
@@ -368,48 +350,44 @@ export const HISTORY_SECTIONS = {
   },
   introParagraphs: {
     en: [
-      'CNDC Ntarabana (Collège Notre Dame Consolatrice de Ntarabana) is a Catholic school belonging to the Diocese of Kabgayi, operating in partnership with the Government of Rwanda under a formal agreement. Its vision is to provide sound upbringing and solid knowledge, driven by the goal that the school shines and illuminates in learning, character formation, and holistic development.',
-      'The school officially began operations on February 2, 2009. At its founding, it was led and supported by the Diocese of Kabgayi with the mission of offering education that helps young people grow in knowledge, moral upbringing, and Christian values.',
-      'On February 3, 2010, CNDC Ntarabana became a Government-Aided school by agreement, strengthening educational quality and expanding institutional capacity.',
+      'Collège Notre Dame Consolatrice de Ntarabana (CNDC Ntarabana) is a Catholic school belonging to the Diocese of Kabgayi, operating in partnership with the Government of Rwanda under a formal agreement. Its vision is to provide sound upbringing and solid knowledge, driven by the goal that the school shines and illuminates (“Surge Illuminare”) in learning, character formation, and development.',
+      'The school officially opened on February 2, 2009 under the leadership and support of the Diocese of Kabgayi to help young people grow in knowledge, discipline, and Christian values.',
+      'On February 3, 2010, CNDC Ntarabana became a Government-Aided school by contract, strengthening educational quality and expanding institutional capacity.',
     ],
     rw: [
-      'CNDC Ntarabana ni ishuri rya Diyosezi ya Kabgayi rifatanya na Leta ku bw’amasezerano. Rifite icyerekezo cyo gutanga uburere n’ubumenyi buhamye n’intego yo guharanira ko ishuri ribengerana kandi rikamurika mu bijyanye n’ubumenyi, uburere n’iterambere.',
-      'Ishuri rya CNDC Ntarabana ryatangiye gukora ku mugaragaro ku itariki ya 2 Gashyantare 2009. Mu ntangiriro, ryari ishuri riyobowe kandi rishyigikiwe na Diyosezi ya Kabgayi, hagamijwe gutanga uburezi bufasha urubyiruko gukura mu bumenyi, uburere no mu ndangagaciro za gikirisitu.',
+      'CNDC Ntarabana ni ishuri rya Diyosezi ya Kabgayi rifatanya na Leta ku bw’amasezerano. Rifite icyerekezo cyo gutanga uburere n’ubumenyi buhamye n’intego yo guharanira ko ishuri ribengerana kandi rikamurika (“Surge Illuminare”) mu bijyanye n’ubumenyi, uburere n’iterambere.',
+      'Ishuri rya CNDC Ntarabana ryatangiye gukora ku mugaragaro ku itariki ya 2 Gashyantare 2009 riyobowe kandi rishyigikiwe na Diyosezi ya Kabgayi, hagamijwe gutanga uburezi bufasha urubyiruko gukura mu bumenyi, uburere no mu ndangagaciro za gikirisitu.',
       'Ku itariki ya 3 Gashyantare 2010, CNDC Ntarabana ryabaye ishuri rifashwa na Leta ku bw’amasezerano, hagamijwe guteza imbere ireme ry’uburezi no kongera ubushobozi bw’ishuri.',
     ],
   },
   academicEvolutionTitle: {
     en: 'Academic Structure & Growth (120 to 476 Students)',
-    rw: 'Imiterere y’Ishuri mu Gutanga Ubumenyi (Kuva kuri 120 kugeza kuri 476)',
+    rw: 'Imiterere y’Ishuri mu Gutanga Ubumenyi (120 kugeza kuri 476)',
   },
   academicEvolutionParagraphs: {
     en: [
-      'From its very beginning, Collège Notre Dame Consolatrice de Ntarabana opened as an Upper Secondary (Advanced Level) school, and it continues to focus exclusively on S4, S5, and S6 today. Its academic combinations evolved across three milestones: MPG (2009), MEG (2018), and MCB (2022).',
-      'Following Rwanda’s 2025/2026 national education reform introducing Learning Pathways, CNDC Ntarabana adopted Maths and Science: Stream One (Mathematics, Physics, Chemistry, and Biology) and Stream Two (Mathematics, Physics, Geography, and Economics).',
-      'In the 2026/2027 academic year, students enrolled in MPG, MEG, and MCB are in Senior 6, while students in the Learning Pathways (Maths & Science — Stream I and Stream II) have reached Senior 5 alongside incoming Senior 4 cohorts.',
-      'Having opened its doors with 120 students in 2009, the school now serves 476 boarding students—comprising 252 girls and 224 boys.',
+      'From the start, CNDC Ntarabana opened as an Upper Secondary (Advanced Level) school covering S4, S5, and S6, introducing combinations progressively: MPG in 2009, MEG in 2018, and MCB in 2022.',
+      'Following Rwanda’s 2025/2026 Learning Pathways reform, the school adopted Maths and Science Stream One (Mathematics, Physics, Chemistry, Biology) and Stream Two (Mathematics, Physics, Geography, Economics). In 2026/2027, MPG/MEG/MCB students are in Senior 6 while Learning Pathways cohorts study in Senior 4 and Senior 5.',
+      'Beginning with 120 students in 2009, the boarding campus now serves 476 students—252 girls and 224 boys.',
     ],
     rw: [
-      'Collège Notre Dame Consolatrice de Ntarabana ku ikubitiro yatangiye ifite icyiciro cya kabiri cy’amashuri yisumbuye (S4–S6), kandi kugeza na n’ubu ni ko bikimeze. Amashami yabanje yagiye akurikirana atya: MPG (2009), MEG (2018), na MCB (2022).',
-      'Mu mpinduka zabaye mu burezi mu mwaka wa 2025/2026 hashyizweho uburyo bwa Learning Pathways mu burezi bw’u Rwanda. Muri CNDC Ntarabana hahise hatangira Maths and Science: Stream One (Mathematics, Physics, Chemistry and Biology) na Stream Two (Maths, Physics, Geography and Economics).',
-      'Muri uyu mwaka wa 2026/2027, abanyeshuri biga muri combinations zavuzwe haruguru (MPG–MEG–MCB) bageze mu mwaka wa gatandatu (S6), naho abiga mu buryo bwa Learning Pathways (Maths and Science — Stream I and II) bageze mu mwaka wa gatanu (S5).',
+      'Ku ikubitiro, CNDC Ntarabana yatangiye ifite icyiciro cya kabiri cy’amashuri yisumbuye (S4–S6) kandi ni ko bikimeze, amashami akurikirana gutya: MPG (2009), MEG (2018), na MCB (2022).',
+      'Mu mpinduka za Learning Pathways zo mu 2025/2026, hatangijwe Maths and Science Stream One (Imibare, Ubugenge, Ubutabire, Ibinyabuzima) na Stream Two (Imibare, Ubugenge, Ubumenyi bw’Isi, Ubukungu). Muri 2026/2027, abiga MPG–MEG–MCB bageze muri S6 naho abiga muri Learning Pathways bari muri S4 na S5.',
       'Iri shuri ryatangiye rifite abana 120, ubu rifite abanyeshuri 476 barimo abakobwa 252 n’abahungu 224.',
     ],
   },
   conclusionTitle: {
-    en: 'Legacy, Mission & Holistic Formation',
+    en: 'Legacy & Holistic Formation',
     rw: 'Umwanzuro & Umurage w’Uburere Bwuzuye',
   },
   conclusionParagraphs: {
     en: [
-      'Since its founding in 2009, CNDC Ntarabana has spent more than seventeen years fulfilling its mission of educating and raising young people. Being founded by the Diocese of Kabgayi and partnering with the Government since 2010 has enabled the school to sustain quality education and steady growth.',
-      'Every priest appointed to lead CNDC Ntarabana has contributed to advancing teaching and learning, upholding discipline, nurturing Christian values, strengthening collaboration among school, parents, alumni, and partners, and expanding campus infrastructure.',
-      'The history of CNDC Ntarabana is an ongoing journey shared by the Diocese, the State, school leaders, teachers and staff, current students and alumni, parents, and partners—preserving a noble heritage that forms students with knowledge, discipline, good character, faith, and readiness to serve the Church and the Nation.',
+      'Over more than seventeen years, every priest appointed to lead CNDC Ntarabana has contributed to advancing teaching and learning, upholding discipline, nurturing Christian values, strengthening parent and partner collaboration, and expanding school infrastructure.',
+      'The history of CNDC Ntarabana is an ongoing journey shared by the Diocese, the State, administrators, educators, staff, students, alumni, parents, and partners—forming graduates who honor God, uphold integrity, and contribute meaningfully to the Church and the Nation.',
     ],
     rw: [
-      'Kuva ryashingwa mu mwaka wa 2009, ishuri rya CNDC Ntarabana rimaze imyaka isaga cumi n’irindwi rikora umurimo w’uburezi no kurera abana. Kuba ryarashinzwe na Diyosezi ya Kabgayi kandi rikagira ubufatanye na Leta kuva mu 2010 byafashije ishuri gukomeza inshingano yaryo yo gutanga uburezi bufite ireme.',
-      'Buri muyobozi yagize uruhare mu iterambere rya CNDC Ntarabana, haba mu guteza imbere imyigire n’imyigishirize, kwimakaza discipline, kurera abanyeshuri mu ndangagaciro za gikirisitu, guteza imbere imikoranire n’ababyeyi n’abafatanyabikorwa, no kwagura inyubako.',
-      'Ni umurage n’umuco mwiza ukwiye kubungabungwa kugira ngo CNDC Ntarabana ikomeze kuba ishuri ryubaka umunyeshuri ufite ubumenyi, discipline, indangagaciro nziza, ukwemera n’ubushobozi bwo gutanga umusanzu mu iterambere ry’igihugu—umwana unogeye Imana n’abantu, ushoboye kandi ushobotse Kiliziya n’igihugu bifuza.',
+      'Mu myaka isaga cumi n’irindwi, buri muyobozi wahawe ubutumwa muri CNDC Ntarabana yagize uruhare mu guteza imbere imyigire n’imyigishirize, kwimakaza discipline, kurera abanyeshuri mu ndangagaciro za gikirisitu, guteza imbere imikoranire n’ababyeyi no kwagura inyubako.',
+      'Amateka ya CNDC Ntarabana ni urugendo rugikomeza ruhuriweho na Diyosezi, Leta, abayobozi, abarezi, abakozi, abanyeshuri, abahanyuze, ababyeyi n’abafatanyabikorwa—kugira ngo umwana uhanyuze wese asohoke anogeye Imana n’abantu, ushoboye kandi ushobotse Kiliziya n’igihugu bifuza.',
     ],
   },
 };
@@ -418,25 +396,25 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   {
     slug: 'learning-pathways-2026-2027-academic-year',
     category: { en: 'Academics', rw: 'Amasomo' },
-    date: { en: 'Academic Year 2026/2027', rw: 'Umwaka wa 2026/2027' },
+    date: { en: '2026/2027 Academic Year', rw: 'Umwaka wa 2026/2027' },
     title: {
-      en: 'Maths & Science Learning Pathways Advance to Senior 5 Alongside Final S6 Cohort',
-      rw: 'Gahunda ya Maths & Science Learning Pathways Yageze mu wa Gatanu Hamwe na S6 ya MPG, MEG na MCB',
+      en: 'Maths & Science Learning Pathways Advance to Senior 5',
+      rw: 'Gahunda ya Maths & Science Learning Pathways Yageze mu wa Gatanu',
     },
     excerpt: {
-      en: 'Following Rwanda’s 2025/2026 Learning Pathways reform, Stream I and Stream II students progress into S5 while S6 completes MPG, MEG, and MCB.',
-      rw: 'Nyuma y’impinduka za Learning Pathways zo mu 2025/2026, abanyeshuri ba Stream I na II bageze mu wa 5 mu gihe abo muri S6 basoza MPG, MEG na MCB.',
+      en: 'Stream I and Stream II students progress into S5 alongside new S4 entrants while S6 completes the legacy combinations.',
+      rw: 'Abanyeshuri ba Stream I na II bageze muri S5 hamwe n’abashya bo muri S4 mu gihe S6 isoza amashami yari asanzwe.',
     },
     body: {
       en: [
-        'In alignment with Rwanda’s 2025/2026 curriculum reform introducing Learning Pathways across secondary education, CNDC Ntarabana transitioned its incoming Advanced Level cohorts into two focused scientific pathways: Maths & Science Stream One (Mathematics, Physics, Chemistry, and Biology) and Maths & Science Stream Two (Mathematics, Physics, Geography, and Economics).',
-        'During the 2026/2027 academic year, students enrolled under the Learning Pathways model have progressed to Senior 5, joined by new Senior 4 students entering Stream I and Stream II.',
-        'At the same time, our Senior 6 class represents the concluding cohort of CNDC Ntarabana’s established subject combinations: MPG (introduced in 2009), MEG (2018), and MCB (2022). Today, the school proudly educates 476 boarding students—252 girls and 224 boys.',
+        'In alignment with Rwanda’s national curriculum transition to Learning Pathways, CNDC Ntarabana operates two focused scientific tracks in Senior 4 and Senior 5: Maths & Science Stream One (Mathematics, Physics, Chemistry, and Biology) and Stream Two (Mathematics, Physics, Geography, and Economics).',
+        'During the 2026/2027 academic year, our pioneering Learning Pathways students advanced to Senior 5 while welcoming a new Senior 4 cohort.',
+        'Concurrently, Senior 6 students are completing the school’s established MPG, MEG, and MCB combinations ahead of national examinations.',
       ],
       rw: [
-        'Mu rwego rwo gushyira mu bikorwa impinduka z’uburezi zatangiye mu mwaka wa 2025/2026 zizwi nka Learning Pathways, CNDC Ntarabana yatangije amashami abiri ya siyansi: Maths & Science Stream One (Mathematics, Physics, Chemistry and Biology) na Maths & Science Stream Two (Maths, Physics, Geography and Economics).',
-        'Muri uyu mwaka w’amashuri wa 2026/2027, abanyeshuri batangiye muri iyi gahunda bageze mu mwaka wa gatanu (S5), biyongeraho abashya binjira mu mwaka wa kane (S4).',
-        'Icyarimwe, abanyeshuri bacu bo mu mwaka wa gatandatu (S6) bakomeje gusoza amashami yari asanzwe: MPG (yatangiye 2009), MEG (2018), na MCB (2022). Kugeza ubu ishuri rifite abanyeshuri 476 barimo abakobwa 252 n’abahungu 224.',
+        'Mu gushyira mu bikorwa gahunda y’igihugu ya Learning Pathways, CNDC Ntarabana yigisha amashami abiri ya siyansi muri S4 na S5: Stream One (Mathematics, Physics, Chemistry and Biology) na Stream Two (Maths, Physics, Geography and Economics).',
+        'Muri uyu mwaka wa 2026/2027, abanyeshuri batangiye muri iyi gahunda bageze mu wa gatanu (S5) bakaba biyongeraho abashya binjiye mu wa kane (S4).',
+        'Icyarimwe, abanyeshuri bo mu wa gatandatu (S6) bakomeje gusoza amashami ya MPG, MEG na MCB bitegura ibizamini bya Leta.',
       ],
     },
     mediaVariant: 'science',
@@ -449,25 +427,25 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   {
     slug: 'father-andre-mbarushimana-leadership-2026',
     category: { en: 'Leadership', rw: 'Ubuyobozi' },
-    date: { en: '2026 Transition', rw: 'Umwaka wa 2026' },
+    date: { en: '2026 Appointment', rw: 'Umwaka wa 2026' },
     title: {
       en: 'Father André Mbarushimana Leads CNDC Ntarabana’s Next Chapter',
       rw: 'Padiri André Mbarushimana Yayoboye Icyiciro Gishya cya CNDC Ntarabana',
     },
     excerpt: {
-      en: 'Continuing the Diocese of Kabgayi’s unbroken tradition of priestly leadership since 2009, Father André Mbarushimana assumes stewardship of the school.',
-      rw: 'Mu gukomeza umurage w’abapadiri ba Diyosezi ya Kabgayi kuva mu 2009, Padiri André Mbarushimana yatangiye kuyobora CNDC Ntarabana.',
+      en: 'Continuing the Diocese of Kabgayi’s unbroken tradition of priestly stewardship focused on science, discipline, and faith.',
+      rw: 'Mu gukomeza umurage w’ubuyobozi bw’abapadiri ba Diyosezi ya Kabgayi, Padiri André Mbarushimana yahawe ubutumwa bwo kuyobora ishuri.',
     },
     body: {
       en: [
-        'Since its establishment by the Diocese of Kabgayi in February 2009, CNDC Ntarabana has been guided continuously by dedicated priests entrusted with nurturing academic excellence, discipline, and Christian character.',
-        'In 2026, Father André Mbarushimana succeeded Father Jean de Dieu Ngaboyamahina (2020–2026) as Head of School, carrying forward a lineage of leadership that began with Father Bernard Hategekimana (2009–2011), Father Emmanuel Nzamurambaho (2011–2018), Father René Mupenzi Marie Rudahunga (2019–2020), and Father Jean Baptiste Habimfura (2020).',
-        'Together with teachers, staff, parents, students, and alumni, the school remains committed to forming young women and men who excel intellectually and uphold moral integrity.',
+        'Since its establishment by the Diocese of Kabgayi, CNDC Ntarabana has been guided continuously by priests entrusted with nurturing academic quality, discipline, and Christian character.',
+        'In 2026, Father André Mbarushimana assumed leadership of the school, succeeding Father Jean de Dieu Ngaboyamahina and building upon the foundations laid by all past principals since 2009.',
+        'Working closely with teachers, boarding staff, parents, alumni, and government partners, the leadership team continues to prioritize student formation and campus development.',
       ],
       rw: [
-        'Kuva ryashingwa na Diyosezi ya Kabgayi muri Gashyantare 2009, ishuri rya CNDC Ntarabana riyoborwa n’abapadiri bahabwa ubutumwa bwo guteza imbere ubumenyi, discipline n’indangagaciro za gikirisitu.',
-        'Mu mwaka wa 2026, Padiri André Mbarushimana yasimbuye Padiri Jean de Dieu Ngaboyamahina (2020–2026) ku buyobozi bw’ishuri, akomereza ku murage w’abamubanjirije barimo Padiri Bernard Hategekimana (2009–2011), Padiri Emmanuel Nzamurambaho (2011–2018), Padiri Rudahunga René Mupenzi Marie (2019–2020), na Padiri Jean Baptiste Habimfura (2020).',
-        'Hamwe n’abarezi, abakozi, ababyeyi n’abanyeshuri, ishuri rikomeje intego yo kurera umwana ushoboye mu bumenyi kandi wuje indangagaciro.',
+        'Kuva ryashingwa na Diyosezi ya Kabgayi, ishuri rya CNDC Ntarabana riyoborwa n’abapadiri bahabwa ubutumwa bwo guteza imbere ubumenyi, discipline n’indangagaciro za gikirisitu.',
+        'Mu mwaka wa 2026, Padiri André Mbarushimana yatangiye kuyobora ishuri asimbuye Padiri Jean de Dieu Ngaboyamahina, akomereza ku musingi washyizweho n’abamubanjirije kuva mu 2009.',
+        'Hamwe n’abarezi, abakozi, ababyeyi, abanyuze mu ishuri na Leta, ubuyobozi bukomeje guteza imbere imyigire n’iterambere ry’ikigo.',
       ],
     },
     mediaVariant: 'chapel',
@@ -482,30 +460,30 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     category: { en: 'Heritage', rw: 'Amateka' },
     date: { en: 'February 2, 2026', rw: '2 Gashyantare 2026' },
     title: {
-      en: 'Seventeen Years of Faith, Science & Growth: From 120 to 476 Students',
-      rw: 'Imyaka 17 y’Ukwemera, Ubumenyi n’Iterambere: Kuva ku Banyeshuri 120 kugeza kuri 476',
+      en: 'Seventeen Years of Growth: From 120 Pioneers to 476 Students',
+      rw: 'Imyaka 17 y’Iterambere: Kuva ku Banyeshuri 120 kugeza kuri 476',
     },
     excerpt: {
-      en: 'Marking over 17 years since CNDC Ntarabana opened in Rongi Sector in 2009 and entered its 2010 government-aided partnership.',
-      rw: 'Kwizihiza imyaka isaga 17 ishuri rya CNDC Ntarabana ritangiye mu Murenge wa Rongi mu 2009 no gufatanya na Leta kuva mu 2010.',
+      en: 'Reflecting on the school’s steady expansion since opening its doors in Rongi Sector in February 2009.',
+      rw: 'Uko ishuri ryagiye ryaguka mu mubare w’abanyeshuri n’inyubako kuva ritangiye mu Murenge wa Rongi muri Gashyantare 2009.',
     },
     body: {
       en: [
-        'On February 2, 2009, Collège Notre Dame Consolatrice de Ntarabana welcomed its first cohort of 120 students in Rongi Sector, Muhanga District, under the sponsorship of the Diocese of Kabgayi.',
-        'Exactly one year and one day later, on February 3, 2010, the school became government-aided by contract—broadening access and reinforcing academic quality.',
-        'Today, more than seventeen years on, the school serves 476 boarding students (252 girls and 224 boys) across Senior 4, Senior 5, and Senior 6, continuing its mission to form citizens who honor God, serve society, and contribute meaningfully to Rwanda’s development.',
+        'When Collège Notre Dame Consolatrice de Ntarabana opened on February 2, 2009, its founding class numbered 120 students in Rongi Sector.',
+        'One year later, on February 3, 2010, the school’s government-aided partnership contract helped expand capacity and strengthen academic delivery.',
+        'Today, more than seventeen years on, the mixed boarding campus educates 476 young people—252 girls and 224 boys—living out its motto, Surge Illuminare.',
       ],
       rw: [
-        'Ku wa 2 Gashyantare 2009, Collège Notre Dame Consolatrice de Ntarabana yakiriye abanyeshuri bayo ba mbere 120 mu Murenge wa Rongi, Akarere ka Muhanga, ku nkunga n’ubuyobozi bya Diyosezi ya Kabgayi.',
-        'Nyuma y’umwaka umwe n’umunsi umwe, ku wa 3 Gashyantare 2010, ishuri ryabaye irifashwa na Leta ku bw’amasezerano kugira ngo ryagure ubushobozi n’ireme ry’uburezi.',
-        'Nyuma y’imyaka isaga 17, ishuri rirerera abanyeshuri 476 baba mu kigo (abakobwa 252 n’abahungu 224) mu myaka ya S4, S5 na S6, rikomeza intego yo kurera umwana unogeye Imana n’abantu kandi ugira uruhare mu iterambere ry’igihugu.',
+        'Ubwo Collège Notre Dame Consolatrice de Ntarabana yatangiraga ku wa 2 Gashyantare 2009 mu Murenge wa Rongi, yakiriye abanyeshuri ba mbere 120.',
+        'Nyuma y’umwaka umwe, ku wa 3 Gashyantare 2010, amasezerano y’ubufatanye na Leta yafashije ishuri kongera ubushobozi n’ireme ry’uburezi.',
+        'Nyuma y’imyaka isaga 17, ikigo kirerera abanyeshuri 476 biga baba mu kigo—abakobwa 252 n’abahungu 224—bakurikiza intego y’ishuri igira iti “Surge Illuminare”.',
       ],
     },
     mediaVariant: 'campus',
-    imageSrc: '/images/classroom-exam.jpeg',
+    imageSrc: '/images/classroom-focus.jpeg',
     imageAlt: {
-      en: 'CNDC Ntarabana students working diligently in a classroom under teacher supervision',
-      rw: 'Abanyeshuri ba CNDC Ntarabana mu ishuri bakora imyitozo bayobowe n’umwarimu',
+      en: 'Boys and girls studying diligently in CNDC Ntarabana classrooms',
+      rw: 'Abahungu n’abakobwa bigana umwete mu mashuri ya CNDC Ntarabana',
     },
   },
 ];
@@ -520,55 +498,41 @@ export const SCHOOL_DOCUMENTS: SchoolDocument[] = [
     date: { en: '2026/2027 Academic Year', rw: 'Umwaka wa 2026/2027' },
     category: { en: 'Academics', rw: 'Amasomo' },
     summary: {
-      en: 'Official summary of S4–S5 Maths & Science Learning Pathways (Stream I & II) and S6 MPG, MEG, and MCB cohorts.',
-      rw: 'Incamake y’amashami ya Maths & Science (Stream I & II) muri S4–S5 n’aya MPG, MEG na MCB muri S6.',
+      en: 'Quick reference for subject offerings across Senior 4, Senior 5, and Senior 6.',
+      rw: 'Incamake y’amasomo yigishwa muri S4, S5 na S6.',
     },
     sections: {
       en: [
         {
-          heading: 'Learning Pathways (S4 & S5 — Introduced 2025/2026)',
+          heading: 'Learning Pathways (S4 & S5)',
           points: [
             'Maths & Science — Stream One: Mathematics, Physics, Chemistry, and Biology.',
             'Maths & Science — Stream Two: Mathematics, Physics, Geography, and Economics.',
           ],
         },
         {
-          heading: 'Concluding Legacy Combinations (S6 in 2026/2027)',
+          heading: 'Concluding Combinations (S6)',
           points: [
-            'MPG (Mathematics–Physics–Geography) — established in 2009.',
-            'MEG (Mathematics–Economics–Geography) — established in 2018.',
-            'MCB (Mathematics–Chemistry–Biology) — established in 2022.',
-          ],
-        },
-        {
-          heading: 'School Profile & Contact',
-          points: [
-            'Mixed Boarding Advanced Level School · Rongi Sector, Muhanga District, Southern Province.',
-            'Administration Phone: 0783 452 932.',
+            'MPG (Mathematics–Physics–Geography) — established 2009.',
+            'MEG (Mathematics–Economics–Geography) — established 2018.',
+            'MCB (Mathematics–Chemistry–Biology) — established 2022.',
           ],
         },
       ],
       rw: [
         {
-          heading: 'Gahunda ya Learning Pathways (S4 & S5 — Yatangiye 2025/2026)',
+          heading: 'Gahunda ya Learning Pathways (S4 & S5)',
           points: [
             'Maths & Science — Stream One: Mathematics, Physics, Chemistry na Biology.',
             'Maths & Science — Stream Two: Maths, Physics, Geography na Economics.',
           ],
         },
         {
-          heading: 'Amashami Asoza Umwaka wa Gatandatu (S6 muri 2026/2027)',
+          heading: 'Amashami Asoza (S6)',
           points: [
-            'MPG (Imibare–Ubugenge–Ubumenyi bw’Isi) — yatangiye mu 2009.',
-            'MEG (Imibare–Ubukungu–Ubumenyi bw’Isi) — yatangiye mu 2018.',
-            'MCB (Imibare–Ubutabire–Ibinyabuzima) — yatangiye mu 2022.',
-          ],
-        },
-        {
-          heading: 'Umwirondoro w’Ishuri',
-          points: [
-            'Ishuri ry’abakobwa n’abahungu biga baba mu kigo · Umurenge wa Rongi, Akarere ka Muhanga.',
-            'Telefoni y’ubuyobozi: 0783 452 932.',
+            'MPG (Imibare–Ubugenge–Ubumenyi bw’Isi) — 2009.',
+            'MEG (Imibare–Ubukungu–Ubumenyi bw’Isi) — 2018.',
+            'MCB (Imibare–Ubutabire–Ibinyabuzima) — 2022.',
           ],
         },
       ],
@@ -583,30 +547,23 @@ export const SCHOOL_DOCUMENTS: SchoolDocument[] = [
     date: { en: '2026 Intake', rw: 'Iyandikisha 2026' },
     category: { en: 'Admissions', rw: 'Kwiyandikisha' },
     summary: {
-      en: 'Guidance for prospective S4–S6 families seeking placement, transfer details, and official government-aided boarding fees.',
-      rw: 'Amakuru afasha ababyeyi n’abanyeshuri bifuza kwiga muri S4–S6, kwimura ikigo cyangwa kumenya amafaranga y’ishuri.',
+      en: 'Steps for prospective S4–S6 families seeking placement, transfers, and official government-aided boarding fees.',
+      rw: 'Uko ababyeyi n’abanyeshuri basaba imyanya muri S4–S6, kwimura ikigo cyangwa kumenya amafaranga y’ishuri.',
     },
     sections: {
       en: [
         {
-          heading: 'Eligibility & Levels',
+          heading: 'Eligibility & Campus Format',
           points: [
             'Advanced Level Secondary School (Senior 4, Senior 5, and Senior 6).',
-            'Mixed school (girls and boys) operating as a full boarding campus.',
+            'Mixed boarding campus welcoming girls and boys.',
           ],
         },
         {
-          heading: 'How to Inquire & Apply',
+          heading: 'Inquiry & Fee Verification',
           points: [
-            'Contact the School Administration directly at 0783 452 932 during working hours.',
-            'State the student’s current/completed class (O-Level result slip for S4, or academic transcripts for S5/S6 transfers) and preferred Maths & Science stream.',
-          ],
-        },
-        {
-          heading: 'Fees & Government-Aided Status',
-          points: [
-            'CNDC Ntarabana is a Catholic Government-Aided school (contract with the Government of Rwanda since February 3, 2010).',
-            'Official per-term boarding fee schedules are confirmed directly by the school Bursar/Administration at 0783 452 932.',
+            'Prepare O-Level national exam slips (for S4) or previous transcripts (for S5/S6 transfers) and preferred stream.',
+            'Confirm current official per-term boarding fees directly with the Bursar/Administration at 0783 452 932.',
           ],
         },
       ],
@@ -615,21 +572,14 @@ export const SCHOOL_DOCUMENTS: SchoolDocument[] = [
           heading: 'Ibyiciro Byakirwa',
           points: [
             'Icyiciro cya kabiri cy’amashuri yisumbuye (S4, S5 na S6).',
-            'Abanyeshuri bose (abakobwa n’abahungu) biga baba mu kigo (Boarding).',
+            'Abakobwa n’abahungu biga baba mu kigo (Boarding).',
           ],
         },
         {
-          heading: 'Uko Wakwiyandikisha Cyangwa Ugasaba Ikigo',
+          heading: 'Gusaba Umwanya & Kumenya Amafaranga',
           points: [
-            'Hamagara ubuyobozi bw’ishuri kuri 0783 452 932 mu masaha y’akazi.',
-            'Tanga amakuru y’umunyeshuri (amanota y’ikizamini cya Leta gisoza O-Level kuri S4, cyangwa indangamanota ku bashaka kwimukira muri S5/S6) n’ishami yifuza (Stream I cyangwa II).',
-          ],
-        },
-        {
-          heading: 'Amafaranga y’Ishuri',
-          points: [
-            'CNDC Ntarabana ni ishuri rya Diyosezi ya Kabgayi rifashwa na Leta ku bw’amasezerano kuva ku wa 3 Gashyantare 2010.',
-            'Umubare w’amafaranga y’igihembwe utangazwa n’ubuyobozi bw’ishuri kuri 0783 452 932.',
+            'Tegura amanota y’ikizamini cya Leta cya O-Level (kuri S4) cyangwa indangamanota (ku bimuka muri S5/S6) n’ishami wifuza.',
+            'Vugana n’ubuyobozi kuri 0783 452 932 umenye amafaranga y’igihembwe n’imyanya ihari.',
           ],
         },
       ],
@@ -644,51 +594,39 @@ export const SCHOOL_DOCUMENTS: SchoolDocument[] = [
     date: { en: '2026 Edition', rw: 'Inyandiko ya 2026' },
     category: { en: 'Heritage', rw: 'Amateka' },
     summary: {
-      en: 'Complete bilingual history covering the 2009 founding by the Diocese of Kabgayi, 2010 state contract, academic milestones, and leadership priests.',
-      rw: 'Amateka arambuye kuva mu 2009 rishingwa na Diyosezi ya Kabgayi, amasezerano na Leta mu 2010, amashami n’abapadiri bariyoboye.',
+      en: 'Founding dates, Diocese of Kabgayi sponsorship, 2010 state agreement, and institutional milestones.',
+      rw: 'Amatariki y’ishingwa muri Diyosezi ya Kabgayi, amasezerano na Leta mu 2010 n’iterambere ry’ishuri.',
     },
     sections: {
       en: [
         {
-          heading: 'Key Dates',
+          heading: 'Institutional Milestones',
           points: [
-            'February 2, 2009: Official opening under the Diocese of Kabgayi with 120 students and MPG combination.',
-            'February 3, 2010: Became a Government-Aided school by contract.',
-            '2018: Added MEG combination; 2022: Added MCB combination.',
-            '2025/2026: Introduced Maths & Science Learning Pathways (Stream I & Stream II).',
+            'February 2, 2009: Opened under the Diocese of Kabgayi with 120 students.',
+            'February 3, 2010: Entered Government-Aided partnership contract.',
+            '2009–2026: Grew from 120 to 476 students across MPG, MEG, MCB, and Learning Pathways.',
           ],
         },
         {
-          heading: 'Leadership Lineage',
+          heading: 'Leadership Continuity',
           points: [
-            '2009–2011: Father Bernard Hategekimana',
-            '2011–2018: Father Emmanuel Nzamurambaho',
-            '2019–2020: Father René Mupenzi Marie Rudahunga',
-            '2020: Father Jean Baptiste Habimfura',
-            '2020–2026: Father Jean de Dieu Ngaboyamahina',
-            '2026–Present: Father André Mbarushimana',
+            'Continuously led by six Diocese of Kabgayi priests from 2009 to Father André Mbarushimana today.',
           ],
         },
       ],
       rw: [
         {
-          heading: 'Amatariki y’Ingenzi',
+          heading: 'Ibihe by’Ingenzi',
           points: [
-            '2 Gashyantare 2009: Ishuri ryatangiye gukora rifite abanyeshuri 120 n’ishami rya MPG.',
+            '2 Gashyantare 2009: Ishuri ryatangiye rifite abanyeshuri 120 muri Diyosezi ya Kabgayi.',
             '3 Gashyantare 2010: Ryabaye ishuri rifashwa na Leta ku bw’amasezerano.',
-            '2018: Hatangijwe ishami rya MEG; 2022: Hatangijwe ishami rya MCB.',
-            '2025/2026: Hatangijwe Maths & Science Learning Pathways (Stream I & Stream II).',
+            '2009–2026: Ryavuye ku bana 120 rigera kuri 476 mu mashami ya MPG, MEG, MCB na Learning Pathways.',
           ],
         },
         {
-          heading: 'Abapadiri Bayoboye Ishuri',
+          heading: 'Ubuyobozi',
           points: [
-            '2009–2011: Padiri Bernard Hategekimana',
-            '2011–2018: Padiri Emmanuel Nzamurambaho',
-            '2019–2020: Padiri Rudahunga René Mupenzi Marie',
-            '2020: Padiri Jean Baptiste Habimfura',
-            '2020–2026: Padiri Jean de Dieu Ngaboyamahina',
-            '2026–Kugeza ubu: Padiri André Mbarushimana',
+            'Ishuri ryayobowe n’abapadiri batandatu ba Diyosezi ya Kabgayi kuva mu 2009 kugeza kuri Padiri André Mbarushimana.',
           ],
         },
       ],
@@ -700,17 +638,17 @@ export const FACILITIES_LIST: FacilityItem[] = [
   {
     id: 'science-spaces',
     title: {
-      en: 'Science & Quantitative Learning Spaces',
+      en: 'Science & Quantitative Learning',
       rw: 'Aho Bigira Siyansi n’Imibare',
     },
     category: { en: 'Academics', rw: 'Uburezi' },
     description: {
-      en: 'Dedicated classrooms and practical study spaces supporting Mathematics, Physics, Chemistry, Biology, Geography, and Economics across Streams I & II and S6.',
-      rw: 'Ibyumba by’amashuri n’ahakorerwa imyitozo ya siyansi bifasha abiga Imibare, Ubugenge, Ubutabire, Ibinyabuzima, Ubumenyi bw’Isi n’Ubukungu.',
+      en: 'Hands-on quantitative work supporting Physics, Chemistry, Biology, Mathematics, Geography, and Economics.',
+      rw: 'Imyitozo ngiro n’ubumenyi mu Bugenge, Ubutabire, Ibinyabuzima, Imibare, Ubumenyi bw’Isi n’Ubukungu.',
     },
     highlights: {
-      en: ['Supports Physics, Chemistry & Biology practicals', 'Focused S4–S6 science study environment'],
-      rw: ['Biteza imbere imyitozo ngiro ya Siyansi', 'Bifasha abanyeshuri ba S4–S6 kwiga neza'],
+      en: ['Supports Stream I & II practicals', 'Scientific calculator & problem-solving focus'],
+      rw: ['Biteza imbere imyitozo ya Stream I & II', 'Gukoresha ibikoresho by’imibare na siyansi'],
     },
     mediaVariant: 'science',
     imageSrc: '/images/science-calculators.jpeg',
@@ -720,40 +658,6 @@ export const FACILITIES_LIST: FacilityItem[] = [
     },
   },
   {
-    id: 'boarding-life',
-    title: {
-      en: 'Mixed Boarding Campus (Girls & Boys)',
-      rw: 'Amacumbi y’Abakobwa n’Abahungu',
-    },
-    category: { en: 'Boarding', rw: 'Icumbi' },
-    description: {
-      en: 'Structured residential life in Rongi Sector accommodating 476 boarding students (252 girls and 224 boys) with attentive supervision, discipline, and daily study routines.',
-      rw: 'Amacumbi yo mu Murenge wa Rongi yakira abanyeshuri 476 (abakobwa 252 n’abahungu 224) mu mutekano, discipline n’amasaha ateguye yo gusubiramo amasomo.',
-    },
-    highlights: {
-      en: ['252 Girls & 224 Boys in structured boarding care', 'Supervised evening prep & campus discipline'],
-      rw: ['Abakobwa 252 n’abahungu 224 bitabwaho neza', 'Gahunda y’amasomo ya nimugoroba na discipline'],
-    },
-    mediaVariant: 'boarding',
-  },
-  {
-    id: 'chapel-formation',
-    title: {
-      en: 'Christian Formation & Spiritual Life',
-      rw: 'Uburere bwa Gikirisitu n’Ubukristu',
-    },
-    category: { en: 'Faith & Values', rw: 'Ukwemera' },
-    description: {
-      en: 'Rooted in the Diocese of Kabgayi, campus spiritual life nurtures prayer, moral uprightness, and service—guided by priestly leadership since 2009.',
-      rw: 'Ishuri rishingiye kuri Diyosezi ya Kabgayi ritoza abanyeshuri isengesho, indangagaciro nziza no kubaha Imana n’abantu kuva mu 2009.',
-    },
-    highlights: {
-      en: ['Diocese of Kabgayi pastoral guidance', 'Moral & character education alongside academics'],
-      rw: ['Ubujyanama bwa gishumba bwa Diyosezi ya Kabgayi', 'Uburere mbonerabupfura buherekeza amasomo'],
-    },
-    mediaVariant: 'chapel',
-  },
-  {
     id: 'library-study',
     title: {
       en: 'Main Study & Examination Hall',
@@ -761,12 +665,12 @@ export const FACILITIES_LIST: FacilityItem[] = [
     },
     category: { en: 'Study Life', rw: 'Kwiga' },
     description: {
-      en: 'Spacious brick hall supporting quiet study, supervised assessments, school assemblies, and collaborative revision for A-Level cohorts.',
-      rw: 'Inyubako nini y’amategura ikorerwamo amasomo yo gusubiramo, ibizamini n’inama z’abanyeshuri mu ituze.',
+      en: 'Spacious brick hall hosting supervised assessments, quiet evening prep, and school-wide assemblies.',
+      rw: 'Inyubako nini y’amategura ikorerwamo ibizamini, gusubiramo amasomo n’inama z’abanyeshuri mu ituze.',
     },
     highlights: {
-      en: ['Dedicated A-Level assessment & revision hall', 'Peaceful learning environment in Rongi Sector'],
-      rw: ['Gukora ibizamini no gusubiramo amasomo mu ituze', 'Umwuka mwiza mu Murenge wa Rongi'],
+      en: ['Dedicated A-Level assessment venue', 'Quiet individual & group revision'],
+      rw: ['Aho bakorera ibizamini mu ituze', 'Umwanya wo gusubiramo amasomo'],
     },
     mediaVariant: 'library',
     imageSrc: '/images/main-hall-study.jpeg',
@@ -783,12 +687,12 @@ export const FACILITIES_LIST: FacilityItem[] = [
     },
     category: { en: 'Campus', rw: 'Ikigo' },
     description: {
-      en: 'Well-lit brick classrooms equipped with chalkboards and wooden desks where teachers closely guide students across S4, S5, and S6.',
-      rw: 'Ibyumba by’amashuri bifite urumuri ruhagije, ibibaho n’intebe bikomeye aho abarezi bakurikiranira hafi imyigire y’abanyeshuri ba S4, S5 na S6.',
+      en: 'Well-lit brick classrooms equipped with chalkboards and wooden desks where teachers closely guide learners.',
+      rw: 'Ibyumba by’amashuri bifite urumuri ruhagije, ibibaho n’intebe bikomeye aho abarezi bakurikiranira hafi abanyeshuri.',
     },
     highlights: {
-      en: ['Expanded since the 2010 government partnership', 'Attentive classroom supervision'],
-      rw: ['Zatejwe imbere kuva mu masezerano ya 2010', 'Imyigire ikurikiranwa neza n’abarezi'],
+      en: ['Attentive teacher supervision', 'Expanded steadily since 2010'],
+      rw: ['Imyigire ikurikiranwa n’abarezi', 'Inyubako zagutse kuva mu 2010'],
     },
     mediaVariant: 'campus',
     imageSrc: '/images/classroom-exam.jpeg',
@@ -800,17 +704,17 @@ export const FACILITIES_LIST: FacilityItem[] = [
   {
     id: 'student-community',
     title: {
-      en: 'Focused Student Learning Community',
-      rw: 'Umuryango w’Abanyeshuri Bakorana Umwete',
+      en: 'Focused Student Learning Culture',
+      rw: 'Umuco w’Ubwitonzi n’Umwete',
     },
     category: { en: 'Student Life', rw: 'Ubuzima mu Kigo' },
     description: {
-      en: 'A disciplined academic culture where girls and boys study side-by-side, building confidence, responsibility, and readiness for national examinations.',
-      rw: 'Umuco w’ubwitonzi n’umwete aho abakobwa n’abahungu bigana ikinyabupfura, kwigirira icyizere no gutegura ibizamini bya Leta.',
+      en: 'A disciplined academic community where girls and boys study side-by-side and prepare for national exams.',
+      rw: 'Umuco w’ikinyabupfura aho abakobwa n’abahungu bigana umwete bitegura ibizamini bya Leta.',
     },
     highlights: {
-      en: ['Holistic development of mind, body & spirit', 'Strong parent–school–alumni partnership'],
-      rw: ['Iterambere ry’ubwenge, umubiri n’umutima', 'Ubufatanye bw’ishuri, ababyeyi n’abanyuze mu ishuri'],
+      en: ['Holistic development of mind & character', 'Strong parent–school collaboration'],
+      rw: ['Iterambere ry’ubwenge n’imyitwarire myiza', 'Ubufatanye n’ababyeyi'],
     },
     mediaVariant: 'students',
     imageSrc: '/images/classroom-focus.jpeg',
@@ -818,6 +722,40 @@ export const FACILITIES_LIST: FacilityItem[] = [
       en: 'Focused boys and girls studying in uniform at CNDC Ntarabana',
       rw: 'Abahungu n’abakobwa bigana umwete mu myenda y’ishuri muri CNDC Ntarabana',
     },
+  },
+  {
+    id: 'boarding-life',
+    title: {
+      en: 'Mixed Boarding Care',
+      rw: 'Amacumbi y’Abanyeshuri',
+    },
+    category: { en: 'Boarding', rw: 'Icumbi' },
+    description: {
+      en: 'Structured residential care for boys and girls with daily study routines, safety, and attentive supervision.',
+      rw: 'Amacumbi afite umutekano, gahunda y’amasomo ya buri munsi n’ubwitabire ku bakobwa n’abahungu.',
+    },
+    highlights: {
+      en: ['Supervised evening prep & routines', 'Supportive residential staff'],
+      rw: ['Gahunda y’amasomo ya nimugoroba', 'Abakozi bita ku buzima bw’abanyeshuri'],
+    },
+    mediaVariant: 'boarding',
+  },
+  {
+    id: 'chapel-formation',
+    title: {
+      en: 'Christian & Pastoral Formation',
+      rw: 'Uburere bwa Gikirisitu',
+    },
+    category: { en: 'Faith & Values', rw: 'Ukwemera' },
+    description: {
+      en: 'Campus spiritual life nurtures prayer, moral integrity, and service under Diocese of Kabgayi pastoral guidance.',
+      rw: 'Ubuzima bwa gikirisitu butoza isengesho, ukuri no gukorera abandi mu buyobozi bwa Diyosezi ya Kabgayi.',
+    },
+    highlights: {
+      en: ['Pastoral & spiritual accompaniment', 'Character formation alongside academics'],
+      rw: ['Ubujyanama bwa gishumba', 'Uburere mbonerabupfura'],
+    },
+    mediaVariant: 'chapel',
   },
 ];
 
@@ -827,8 +765,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: { en: 'Classroom Learning & Supervision', rw: 'Imyigire mu Ishuri n’Ubujyanama' },
     category: { en: 'Academics', rw: 'Amasomo' },
     caption: {
-      en: 'Students in CNDC Ntarabana uniform completing written classwork under teacher supervision.',
-      rw: 'Abanyeshuri ba CNDC Ntarabana mu mwambaro w’ishuri bakora imyitozo bayobowe n’umwarimu.',
+      en: 'Students in uniform completing written classwork under teacher supervision.',
+      rw: 'Abanyeshuri mu mwambaro w’ishuri bakora imyitozo bayobowe n’umwarimu.',
     },
     mediaVariant: 'campus',
     imageSrc: '/images/classroom-exam.jpeg',
@@ -842,8 +780,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: { en: 'Main Study & Examination Hall', rw: 'Icyumba Kinini cy’Imyigire n’Ibizamini' },
     category: { en: 'Campus', rw: 'Ikigo' },
     caption: {
-      en: 'Our spacious main hall hosting examinations, quiet study sessions, and school-wide assemblies.',
-      rw: 'Icyumba kinini cy’ishuri gikorerwamo ibizamini, gusubiramo amasomo n’ibiganiro rusange.',
+      en: 'Students seated inside the brick main hall during an assessment session.',
+      rw: 'Abanyeshuri mu cyumba kinini cy’amategura mu gihe cy’isuzumabumenyi.',
     },
     mediaVariant: 'library',
     imageSrc: '/images/main-hall-study.jpeg',
@@ -857,8 +795,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: { en: 'Mathematics & Science Problem-Solving', rw: 'Imyitozo y’Imibare na Siyansi' },
     category: { en: 'Academics', rw: 'Amasomo' },
     caption: {
-      en: 'Quantitative practice with scientific calculators and geometry sets in our Maths & Science pathways.',
-      rw: 'Abanyeshuri bakoresha za karikulatire n’ibikoresho by’imibare mu mashami ya siyansi.',
+      en: 'Quantitative practice with scientific calculators and geometry sets.',
+      rw: 'Imyitozo y’imibare na siyansi hakoreshwa za karikulatire.',
     },
     mediaVariant: 'science',
     imageSrc: '/images/science-calculators.jpeg',
@@ -869,11 +807,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-4',
-    title: { en: 'Focused Study Culture (Girls & Boys)', rw: 'Umwete mu Masomo (Abakobwa n’Abahungu)' },
+    title: { en: 'Focused Study Culture', rw: 'Umwete mu Masomo' },
     category: { en: 'Student Life', rw: 'Abanyeshuri' },
     caption: {
-      en: 'Discipline and diligence in our mixed Advanced Level classrooms in Rongi Sector.',
-      rw: 'Ikinyabupfura n’umwete mu mashuri y’icyiciro cya kabiri mu Murenge wa Rongi.',
+      en: 'Boys and girls working attentively in class across our mixed campus.',
+      rw: 'Abahungu n’abakobwa bigana umwete mu mashuri y’ikigo.',
     },
     mediaVariant: 'students',
     imageSrc: '/images/classroom-focus.jpeg',
@@ -881,26 +819,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       en: 'Boys and girls in white school shirts writing attentively at wooden desks',
       rw: 'Abahungu n’abakobwa mu mashati y’umweru y’ishuri bandika bitonze',
     },
-  },
-  {
-    id: 'gal-5',
-    title: { en: 'Christian Formation & Chapel Life', rw: 'Ubuzima bwa Gikirisitu n’Isengesho' },
-    category: { en: 'Faith & Heritage', rw: 'Ukwemera' },
-    caption: {
-      en: 'Spiritual growth and Diocese of Kabgayi values at the heart of campus life (photo slot ready).',
-      rw: 'Indangagaciro za gikirisitu zitozwa n’ubuyobozi bwa Diyosezi ya Kabgayi.',
-    },
-    mediaVariant: 'chapel',
-  },
-  {
-    id: 'gal-6',
-    title: { en: 'Sports & Co-Curricular Grounds', rw: 'Siporo n’Imyidagaduro' },
-    category: { en: 'Student Life', rw: 'Abanyeshuri' },
-    caption: {
-      en: 'Supporting physical health, teamwork, and community spirit outside the classroom (photo slot ready).',
-      rw: 'Guteza imbere ubuzima bwiza, ubufatanye n’ibyishimo mu banyeshuri.',
-    },
-    mediaVariant: 'sports',
   },
 ];
 
@@ -916,13 +834,13 @@ export const INITIAL_COMMUNITY_VOICES: ReviewItem[] = [
     },
   },
   {
-    id: 'voice-growth',
+    id: 'voice-community',
     name: 'Parent & Alumni Community',
     role: { en: 'Rongi, Muhanga · Community Reflection', rw: 'Umuryango w’Ababyeyi n’Abanyuze mu Ishuri' },
     rating: 5,
     quote: {
-      en: '“Growing from 120 pioneers in 2009 to 476 boarding students today reflects steady trust in CNDC Ntarabana’s discipline, science focus, and partnership between the Diocese and the Government of Rwanda.”',
-      rw: '“Kwiyongera kuva ku banyeshuri 120 mu 2009 kugeza kuri 476 biga baba mu kigo bigaragaza icyizere mu kinyabupfura, siyansi n’ubufatanye bwa Diyosezi na Leta.”',
+      en: '“Consistent discipline, attentive teachers, and a calm rural setting in Rongi Sector make CNDC Ntarabana a place where young people focus on their studies and grow in character.”',
+      rw: '“Ikinyabupfura, ubwitange bw’abarezi n’ituze ryo mu Murenge wa Rongi bituma abanyeshuri bo muri CNDC Ntarabana bashyira umutima ku masomo kandi bagakura mu ndangagaciro nziza.”',
     },
   },
 ];

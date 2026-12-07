@@ -8,7 +8,6 @@ import {
   GraduationCap,
   MapPin,
   MessageSquarePlus,
-  Phone,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -149,23 +148,19 @@ export const HomePage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                 <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
                   <p className="text-[11px] uppercase tracking-wider text-[#FDE68A] font-semibold">
+                    {t({ en: 'Founded', rw: 'Ryashinzwe' })}
+                  </p>
+                  <p className="text-sm font-bold text-white mt-1">
+                    {t(SCHOOL_INFO.foundedDate)}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
+                  <p className="text-[11px] uppercase tracking-wider text-[#FDE68A] font-semibold">
                     {t({ en: 'Head of School', rw: 'Umuyobozi w’Ishuri' })}
                   </p>
                   <p className="text-sm font-bold text-white mt-1">
                     {t({ en: SCHOOL_INFO.currentHead, rw: SCHOOL_INFO.currentHeadRw })}
                   </p>
-                </div>
-                <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
-                  <p className="text-[11px] uppercase tracking-wider text-[#FDE68A] font-semibold">
-                    {t({ en: 'Direct Line', rw: 'Telefoni y’Ishuri' })}
-                  </p>
-                  <a
-                    href={SCHOOL_INFO.phoneHref}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-[#D9A73E] mt-1"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#D9A73E]" />
-                    {SCHOOL_INFO.phoneDisplay}
-                  </a>
                 </div>
               </div>
             </div>
@@ -280,7 +275,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 space-y-3">
-                  <p className="text-xs font-medium text-slate-500">{t(prog.feeNote)}</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">{t(prog.cohortInfo)}</p>
                   <Link
                     to="/academics"
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2942] hover:text-[#1E6B52] transition"
@@ -293,6 +288,9 @@ export const HomePage: React.FC = () => {
             );
           })}
         </div>
+        <p className="mt-6 text-xs sm:text-sm text-slate-600 text-center">
+          {t(UI_TEXT.home.sharedFeeNote)}
+        </p>
       </section>
 
       {/* 4. LATEST NEWS & MILESTONES */}
