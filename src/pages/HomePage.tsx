@@ -4,18 +4,18 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   FileText,
-  GraduationCap,
-  MapPin,
   MessageSquarePlus,
   Quote,
   ShieldCheck,
-  Sparkles,
   Star,
   Users,
 } from 'lucide-react';
 import {
   ACADEMIC_PROGRAMS,
+  HERO_SLIDES,
   INITIAL_COMMUNITY_VOICES,
   NEWS_ARTICLES,
   SCHOOL_DOCUMENTS,
@@ -36,6 +36,8 @@ export const HomePage: React.FC = () => {
   const { t } = useLanguage();
   const [selectedDoc, setSelectedDoc] = useState<SchoolDocument | null>(null);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [reviews, setReviews] = useState<ReviewItem[]>(() => {
     try {
       const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
@@ -58,118 +60,146 @@ export const HomePage: React.FC = () => {
     }
   }, [reviews]);
 
+  useEffect(() => {
+    if (isPaused || HERO_SLIDES.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
   const handleAddReview = (newReview: ReviewItem) => {
     setReviews((prev) => [newReview, ...prev]);
   };
 
   return (
     <div>
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#091B2C] via-[#0F2942] to-[#164A41] text-white">
-        {/* Subtle decorative background pattern */}
+      {/* 1. HERO SECTION (Full-bleed sliding photos inspired by ecolelespionniers.ac.rw) */}
+      <section
+        className="relative overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center text-white bg-[#091B2C] group"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {/* Sliding Photo Track */}
         <div
-          className="absolute inset-0 opacity-15 pointer-events-none"
-          aria-hidden="true"
+          className="absolute inset-0 flex h-full transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
         >
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#D9A73E] blur-3xl" />
-          <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-[#1E6B52] blur-3xl" />
+          {HERO_SLIDES.map((slide, idx) => (
+            <div key={slide.src} className="w-full h-full shrink-0 relative">
+              <img
+                src={slide.src}
+                alt={t(slide.alt)}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-26 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 text-xs font-bold tracking-wider uppercase text-[#FDE68A]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{t(UI_TEXT.hero.eyebrow)}</span>
+        {/* Readable Dark Scrim Overlay */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#091B2C]/88 via-[#091B2C]/65 to-[#091B2C]/35 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#091B2C]/75 via-transparent to-[#091B2C]/30 pointer-events-none"
+          aria-hidden="true"
+        />
+
+        {/* Hero Foreground Content */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-18 sm:pb-28">
+          <div className="max-w-2xl space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white">
+              <span className="w-2 h-2 rounded-full bg-[#E6A935] shrink-0" />
+              <span>{t(SCHOOL_INFO.valuesLine)}</span>
             </div>
 
-            <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#D9A73E] font-semibold">
-              {t(SCHOOL_INFO.valuesLine)}
-            </p>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.12] tracking-tight text-white">
-              {t(UI_TEXT.hero.title)}
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-[1.08] tracking-tight text-white">
+              {t(UI_TEXT.hero.titlePrefix)}{' '}
+              <span className="text-[#E6A935]">{UI_TEXT.hero.titleHighlight}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-xl">
               {t(UI_TEXT.hero.subtitle)}
             </p>
 
-            {/* Three Hero Action Buttons (Explore, Contact, Enroll/Admissions) */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            {/* Three Rounded-Pill Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                to="/academics#admissions"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D9A73E] text-[#091B2C] font-bold text-sm sm:text-base shadow-lg hover:bg-[#eab84f] transition"
+                to="/about"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E6B52] hover:bg-[#195a45] text-white font-bold text-sm sm:text-base shadow-lg transition"
               >
-                {t(UI_TEXT.hero.ctaEnroll)}
+                {t(UI_TEXT.hero.ctaExplore)}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/about"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/12 border border-white/25 text-white font-semibold text-sm sm:text-base hover:bg-white/20 transition"
-              >
-                {t(UI_TEXT.hero.ctaExplore)}
-              </Link>
-              <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-white/30 text-slate-100 font-semibold text-sm sm:text-base hover:bg-white/10 transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E6A935] hover:bg-[#d99b26] text-[#091B2C] font-bold text-sm sm:text-base shadow-lg transition"
               >
                 {t(UI_TEXT.hero.ctaContact)}
               </Link>
-            </div>
-
-            <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#D9A73E]" />
-                {t(SCHOOL_INFO.locationShort)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-[#D9A73E]" />
-                {t(UI_TEXT.hero.badgeBoarding)}
-              </span>
-            </div>
-          </div>
-
-          {/* Right Hero Highlight Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl space-y-5">
-              <PlaceholderMedia
-                variant="campus"
-                imageSrc="/images/classroom-exam.jpeg"
-                imageAlt={t({
-                  en: 'CNDC Ntarabana students studying and writing in class under teacher supervision',
-                  rw: 'Abanyeshuri ba CNDC Ntarabana biga mu ishuri bayobowe n’umwarimu',
-                })}
-                aspectClass="aspect-[16/10]"
-                label={t({
-                  en: 'CNDC Ntarabana · Surge Illuminare',
-                  rw: 'CNDC Ntarabana · Surge Illuminare',
-                })}
-              />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
-                  <p className="text-[11px] uppercase tracking-wider text-[#FDE68A] font-semibold">
-                    {t({ en: 'Founded', rw: 'Ryashinzwe' })}
-                  </p>
-                  <p className="text-sm font-bold text-white mt-1">
-                    {t(SCHOOL_INFO.foundedDate)}
-                  </p>
-                </div>
-                <div className="rounded-xl bg-white/10 p-3.5 border border-white/10">
-                  <p className="text-[11px] uppercase tracking-wider text-[#FDE68A] font-semibold">
-                    {t({ en: 'Head of School', rw: 'Umuyobozi w’Ishuri' })}
-                  </p>
-                  <p className="text-sm font-bold text-white mt-1">
-                    {t({ en: SCHOOL_INFO.currentHead, rw: SCHOOL_INFO.currentHeadRw })}
-                  </p>
-                </div>
-              </div>
+              <Link
+                to="/academics#admissions"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E6A935] hover:bg-[#d99b26] text-[#091B2C] font-bold text-sm sm:text-base shadow-lg transition"
+              >
+                {t(UI_TEXT.hero.ctaEnroll)}
+              </Link>
             </div>
           </div>
         </div>
+
+        {/* Left / Right Slide Controls */}
+        <button
+          type="button"
+          onClick={handlePrevSlide}
+          aria-label={t({ en: 'Previous photo', rw: 'Ifoto ibanza' })}
+          className="hidden sm:flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/65 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={handleNextSlide}
+          aria-label={t({ en: 'Next photo', rw: 'Ifoto ikurikira' })}
+          className="hidden sm:flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/65 text-white border border-white/20 opacity-0 group-hover:opacity-100 transition"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Bottom-Center Slide Dots */}
+        <div
+          className="absolute bottom-12 sm:bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+          role="tablist"
+          aria-label={t({ en: 'Campus slideshow', rw: 'Amafoto y’ikigo' })}
+        >
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveSlide(idx)}
+              aria-label={`Slide ${idx + 1}`}
+              aria-selected={activeSlide === idx}
+              className={`h-2 rounded-full transition-all ${
+                activeSlide === idx
+                  ? 'w-7 bg-[#E6A935]'
+                  : 'w-2 bg-white/55 hover:bg-white/85'
+              }`}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* 2. ANIMATED STATS COUNTERS */}
-      <section className="relative -mt-6 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. ANIMATED STATS COUNTERS (overlapping bottom edge of hero) */}
+      <section className="relative -mt-8 sm:-mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-5 sm:p-8">
           <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
             <div className="space-y-1">

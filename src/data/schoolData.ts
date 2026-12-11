@@ -2,6 +2,11 @@ import type { Lang } from '../i18n/LanguageContext';
 
 export type Bilingual<T = string> = Record<Lang, T>;
 
+export interface HeroSlide {
+  src: string;
+  alt: Bilingual;
+}
+
 export interface PriestLeader {
   period: Bilingual;
   name: string;
@@ -103,8 +108,8 @@ export const SCHOOL_INFO = {
   },
   motto: 'Surge Illuminare',
   valuesLine: {
-    en: 'Surge Illuminare · Knowledge · Discipline · Faith',
-    rw: 'Surge Illuminare · Ubumenyi · Uburere · Ukwemera',
+    en: 'Science · Discipline · Patriotism · Surge Illuminare',
+    rw: 'Ubumenyi · Uburere · Gukunda Igihugu · Surge Illuminare',
   },
   currentHead: 'Father André Mbarushimana',
   currentHeadRw: 'Padiri André Mbarushimana',
@@ -130,25 +135,18 @@ export const UI_TEXT = {
     switchLabel: { en: 'Kinyarwanda', rw: 'English' },
   },
   hero: {
-    eyebrow: {
-      en: 'DIOCESE OF KABGAYI · EST. 2009',
-      rw: 'DIYOSEZI YA KABGAYI · RYASHINZWE 2009',
+    titlePrefix: {
+      en: 'Welcome to',
+      rw: 'Ikaze muri',
     },
-    title: {
-      en: 'Welcome to CNDC Ntarabana',
-      rw: 'Ikaze muri CNDC Ntarabana',
-    },
+    titleHighlight: 'CNDC Ntarabana',
     subtitle: {
-      en: 'Collège Notre Dame Consolatrice de Ntarabana — a Catholic, government-aided mixed boarding Advanced Level school forming capable young women and men in science, discipline, and Christian values.',
-      rw: 'Collège Notre Dame Consolatrice de Ntarabana — ishuri ry’icyiciro cya kabiri ry’abakobwa n’abahungu biga baba mu kigo, ryashinzwe na Diyosezi ya Kabgayi rikaba rifatanya na Leta gutanga ubumenyi buhamye, uburere n’indangagaciro za gikirisitu.',
+      en: 'Rise and Shine in Education and Development — forming capable young women and men in science, discipline, and Christian values.',
+      rw: 'Ishuri ry’icyiciro cya kabiri rya Diyosezi ya Kabgayi rifatanya na Leta — rirera urubyiruko mu bumenyi, uburere n’indangagaciro za gikirisitu.',
     },
     ctaExplore: { en: 'Explore the School', rw: 'Menya Ishuri' },
     ctaContact: { en: 'Contact Us', rw: 'Twandikire' },
-    ctaEnroll: { en: 'Admissions & Pathways', rw: 'Kwiyandikisha & Amashami' },
-    badgeBoarding: {
-      en: 'Mixed Boarding · S4, S5 & S6',
-      rw: 'Abakobwa n’Abahungu · Icumbi · S4–S6',
-    },
+    ctaEnroll: { en: 'Admissions & Pathways', rw: 'Kwiyandikisha' },
   },
   stats: {
     students: { en: 'Students Enrolled', rw: 'Abanyeshuri Biga' },
@@ -215,6 +213,65 @@ export const UI_TEXT = {
     },
   },
 };
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: '/images/hero/slide-1-campus.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana campus courtyard, brick classrooms, Marian shrine, and basketball court',
+      rw: 'Ikigo cya CNDC Ntarabana, ibyumba by’amashuri, ingoro ya Bikira Mariya n’ikibuga cya basketball',
+    },
+  },
+  {
+    src: '/images/hero/slide-2-culture.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana students performing traditional Rwandan drums and cultural celebration',
+      rw: 'Abanyeshuri ba CNDC Ntarabana mu birori by’umuco nyarwanda bavuza ingoma',
+    },
+  },
+  {
+    src: '/images/hero/slide-3-lab.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana science students conducting microscope experiments in the laboratory',
+      rw: 'Abanyeshuri ba CNDC Ntarabana mu mikoro ya siyansi bakoresha mikorosikopi muri laboratwari',
+    },
+  },
+  {
+    src: '/images/hero/slide-4-awards.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana students and teachers celebrating academic certificates and medals',
+      rw: 'Abanyeshuri n’abarezi ba CNDC Ntarabana bishimira impamyabumenyi n’imidari',
+    },
+  },
+  {
+    src: '/images/hero/slide-5-assembly.jpeg',
+    alt: {
+      en: 'Full student body gathered on the stone amphitheater steps at CNDC Ntarabana',
+      rw: 'Abanyeshuri bose ba CNDC Ntarabana bateraniye hamwe mu kigo',
+    },
+  },
+  {
+    src: '/images/hero/slide-6-chapel.jpeg',
+    alt: {
+      en: 'Hillside view of CNDC Ntarabana chapel and academic blocks in Muhanga District',
+      rw: 'Kiliziya y’ishuri n’inyubako za CNDC Ntarabana mu Karere ka Muhanga',
+    },
+  },
+  {
+    src: '/images/hero/slide-7-gate.jpeg',
+    alt: {
+      en: 'Students arriving through the blue CNDC Ntarabana school gate',
+      rw: 'Abanyeshuri binjira mu kigo banyuze ku irembo rya CNDC Ntarabana',
+    },
+  },
+  {
+    src: '/images/hero/slide-8-dining.jpeg',
+    alt: {
+      en: 'Boarding students sharing a meal inside the CNDC Ntarabana dining hall',
+      rw: 'Abanyeshuri biga baba mu kigo bafatira amafunguro mu nzu y’uburiro ya CNDC Ntarabana',
+    },
+  },
+];
 
 export const CURRENT_HEAD_LEADER: PriestLeader = {
   period: { en: '2026 – Present', rw: '2026 – Kugeza ubu' },
@@ -739,6 +796,11 @@ export const FACILITIES_LIST: FacilityItem[] = [
       rw: ['Gahunda y’amasomo ya nimugoroba', 'Abakozi bita ku buzima bw’abanyeshuri'],
     },
     mediaVariant: 'boarding',
+    imageSrc: '/images/hero/slide-8-dining.jpeg',
+    imageAlt: {
+      en: 'Students sharing a meal inside the CNDC Ntarabana boarding dining room',
+      rw: 'Abanyeshuri bafatira amafunguro mu nzu y’uburiro ya CNDC Ntarabana',
+    },
   },
   {
     id: 'chapel-formation',
@@ -756,6 +818,11 @@ export const FACILITIES_LIST: FacilityItem[] = [
       rw: ['Ubujyanama bwa gishumba', 'Uburere mbonerabupfura'],
     },
     mediaVariant: 'chapel',
+    imageSrc: '/images/hero/slide-6-chapel.jpeg',
+    imageAlt: {
+      en: 'Brick school chapel with yellow cross alongside classroom blocks at CNDC Ntarabana',
+      rw: 'Kiliziya y’ishuri ifite umusaraba n’inyubako z’amashuri muri CNDC Ntarabana',
+    },
   },
 ];
 
