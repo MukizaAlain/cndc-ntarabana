@@ -103,6 +103,43 @@ export const AcademicsPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Science Laboratories Visual Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/hero/slide-3-lab.jpeg"
+              alt={t({ en: 'Students conducting biology microscope work', rw: 'Abanyeshuri bakoresha mikorosikopi' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'Biology Lab', rw: 'Laboratwari y’Ibinyabuzima' })}
+            </span>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/gallery/lab-chem1.jpeg"
+              alt={t({ en: 'Students performing chemistry experiments', rw: 'Abanyeshuri mu mikoro y’ubutabire' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'Chemistry Practicals', rw: 'Imyitozo y’Ubutabire' })}
+            </span>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/gallery/lab-room.jpeg"
+              alt={t({ en: 'Laboratory glassware and workbenches', rw: 'Ibikoresho byo muri laboratwari' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'Science Apparatus', rw: 'Ibikoresho bya Siyansi' })}
+            </span>
+          </div>
+        </div>
+
         {/* Admissions & Fees Section (#admissions) */}
         <div
           id="admissions"

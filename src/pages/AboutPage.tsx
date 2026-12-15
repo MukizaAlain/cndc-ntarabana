@@ -107,7 +107,38 @@ export const AboutPage: React.FC = () => {
 
       {/* Narrative History + Timeline */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-8 space-y-10">
+        <div className="lg:col-span-8 space-y-8">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+              <img
+                src="/images/gallery/campus-courtyard.jpeg"
+                alt={t({
+                  en: 'CNDC Ntarabana courtyard and Marian grotto',
+                  rw: 'Ikigo cya CNDC Ntarabana n’ingoro ya Bikira Mariya',
+                })}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+                {t({ en: 'Campus & Marian Shrine', rw: 'Ikigo & Ingoro ya Bikira Mariya' })}
+              </span>
+            </div>
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+              <img
+                src="/images/gallery/students-assembly-white.jpeg"
+                alt={t({
+                  en: 'CNDC Ntarabana students assembled on campus',
+                  rw: 'Abanyeshuri ba CNDC Ntarabana bateraniye mu kigo',
+                })}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+                {t({ en: 'Student Community', rw: 'Umuryango w’Abanyeshuri' })}
+              </span>
+            </div>
+          </div>
+
           <article className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
             <h2 className="text-2xl font-bold text-[#0F2942]">
               {t(HISTORY_SECTIONS.introTitle)}

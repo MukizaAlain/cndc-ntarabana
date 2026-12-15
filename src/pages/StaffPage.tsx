@@ -89,6 +89,43 @@ export const StaffPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Pastoral & Leadership Moments */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/gallery/faith-mass.jpeg"
+              alt={t({ en: 'Priests celebrating Holy Mass at CNDC Ntarabana', rw: 'Abapadiri batura igitambo cya Misa' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'Diocesan Ministry', rw: 'Iyogezabutumwa' })}
+            </span>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/gallery/staff-awards1.jpeg"
+              alt={t({ en: 'School priests and staff recognizing achievement', rw: 'Abapadiri n’abarezi mu birori by’ishuri' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'Leadership & Educators', rw: 'Ubuyobozi n’Abarezi' })}
+            </span>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-xs bg-slate-900">
+            <img
+              src="/images/gallery/campus-chapel.jpeg"
+              alt={t({ en: 'CNDC Ntarabana chapel and academic blocks', rw: 'Kiliziya ya CNDC Ntarabana' })}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+              {t({ en: 'School Chapel', rw: 'Kiliziya y’Ishuri' })}
+            </span>
+          </div>
+        </div>
+
         {/* Collaborative School Community */}
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">

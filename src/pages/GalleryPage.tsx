@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PlaceholderMedia } from '../components/PlaceholderMedia';
 
 export const GalleryPage: React.FC = () => {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<string>('ALL');
-  const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const categories = ['ALL', ...Array.from(new Set(GALLERY_ITEMS.map((g) => g.category.en)))];
 
@@ -15,6 +14,9 @@ export const GalleryPage: React.FC = () => {
     filter === 'ALL'
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((g) => g.category.en === filter);
+
+  const activeItem: GalleryItem | null =
+    activeIndex !== null && visibleItems[activeIndex] ? visibleItems[activeIndex] : null;
 
   const getCatLabel = (catEn: string) => {
     if (catEn === 'ALL') return t({ en: 'All Photos', rw: 'Amafoto Yose' });
@@ -32,22 +34,26 @@ export const GalleryPage: React.FC = () => {
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
             {t({ en: 'Photo Gallery', rw: 'Urwibutso rw’Amafoto' })}
           </h1>
-          <p className="text-slate-200 max-w-3xl text-base sm:text-lg">
+          <p className="text-slate-200 max-w-2xl text-base sm:text-lg">
             {t({
-              en: 'Inside Collège Notre Dame Consolatrice de Ntarabana—classroom learning, the main examination & study hall, and mathematics & science practice.',
-              rw: 'Amashusho agaragaza ubuzima bwa buri munsi muri Collège Notre Dame Consolatrice de Ntarabana—imyigire mu ishuri, icyumba cy’ibizamini n’imyitozo ya siyansi.',
+              en: 'Life at CNDC Ntarabana — campus, science labs, faith, culture, sports, and student life.',
+              rw: 'Ubuzima muri CNDC Ntarabana — ikigo, laboratwari, ukwemera, umuco, siporo n’imyigire.',
             })}
           </p>
         </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
-              onClick={() => setFilter(cat)}
+              onClick={() => {
+                setFilter(cat);
+                setActiveIndex(null);
+              }}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
                 filter === cat
                   ? 'bg-[#0F2942] text-white'
@@ -59,66 +65,87 @@ export const GalleryPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleItems.map((item) => (
+        {/* Photo-first Masonry Grid (no big captions) */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+          {visibleItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setActiveItem(item)}
-              className="text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition group"
+              onClick={() => setActiveIndex(idx)}
+              className="break-inside-avoid relative w-full block rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition group bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#D9A73E]"
             >
-              <PlaceholderMedia
-                variant={item.mediaVariant}
-                imageSrc={item.imageSrc}
-                imageAlt={item.imageAlt ? t(item.imageAlt) : undefined}
-                aspectClass="aspect-[4/3]"
+              <img
+                src={item.imageSrc}
+                alt={t(item.imageAlt)}
+                loading="lazy"
+                className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="p-5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E6B52]">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-4 py-3.5 text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#E6A935]">
                   {t(item.category)}
                 </span>
-                <h2 className="text-lg font-bold text-[#0F2942] mt-1 group-hover:text-[#1E6B52] transition">
+                <span className="block text-sm font-bold text-white leading-snug mt-0.5">
                   {t(item.title)}
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1.5">{t(item.caption)}</p>
+                </span>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      {/* Lightbox Modal */}
-      {activeItem && (
+      {/* Lightbox Modal with Prev/Next */}
+      {activeItem && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-xs p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 bg-[#0F2942] text-white shrink-0">
+          <div className="relative bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-white/10">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#0F2942] text-white shrink-0">
               <div className="min-w-0 pr-2">
-                <p className="text-xs uppercase tracking-wider text-[#D9A73E] font-bold">
-                  {t(activeItem.category)}
-                </p>
+                <span className="text-[11px] uppercase tracking-wider text-[#E6A935] font-bold">
+                  {t(activeItem.category)} · {activeIndex + 1} / {visibleItems.length}
+                </span>
                 <h3 className="text-base sm:text-lg font-bold truncate">{t(activeItem.title)}</h3>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveItem(null)}
+                onClick={() => setActiveIndex(null)}
                 className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 shrink-0"
                 aria-label={t({ en: 'Close lightbox', rw: 'Funga' })}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="overflow-y-auto">
-              <PlaceholderMedia
-                variant={activeItem.mediaVariant}
-                imageSrc={activeItem.imageSrc}
-                imageAlt={activeItem.imageAlt ? t(activeItem.imageAlt) : undefined}
-                aspectClass="aspect-[16/10]"
+
+            <div className="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[260px]">
+              <img
+                src={activeItem.imageSrc}
+                alt={t(activeItem.imageAlt)}
+                className="max-h-[75dvh] w-auto max-w-full object-contain"
               />
-              <div className="p-5 text-sm text-slate-700">{t(activeItem.caption)}</div>
+              {visibleItems.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveIndex((activeIndex - 1 + visibleItems.length) % visibleItems.length)
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/55 hover:bg-black/80 text-white border border-white/20"
+                    aria-label={t({ en: 'Previous photo', rw: 'Ifoto ibanza' })}
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex((activeIndex + 1) % visibleItems.length)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/55 hover:bg-black/80 text-white border border-white/20"
+                    aria-label={t({ en: 'Next photo', rw: 'Ifoto ikurikira' })}
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
