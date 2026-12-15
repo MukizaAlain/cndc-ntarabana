@@ -7,6 +7,16 @@ export interface HeroSlide {
   alt: Bilingual;
 }
 
+export interface AdminMember {
+  id: string;
+  name: string;
+  role: Bilingual;
+  email: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  photoSrc: string;
+}
+
 export interface PriestLeader {
   period: Bilingual;
   name: string;
@@ -248,6 +258,54 @@ export const HERO_SLIDES: HeroSlide[] = [
       en: 'Full student body gathered on the stone amphitheater steps at CNDC Ntarabana',
       rw: 'Abanyeshuri bose ba CNDC Ntarabana bateraniye hamwe mu kigo',
     },
+  },
+];
+
+export const SCHOOL_ADMINISTRATION: AdminMember[] = [
+  {
+    id: 'head-teacher',
+    name: 'Father Andrew MBARUSHIMANA',
+    role: { en: 'Head Teacher', rw: 'Umuyobozi w’Ishuri (Head Teacher)' },
+    email: 'andrewmbarushimana@gmail.com',
+    phoneDisplay: '0786 195 767',
+    phoneHref: 'tel:+250786195767',
+    photoSrc: '/images/admin/andrew-mbarushimana.jpg',
+  },
+  {
+    id: 'bursar',
+    name: 'Uwiragiye Consolee',
+    role: { en: 'Bursar', rw: 'Umucungamutungo (Bursar)' },
+    email: 'consolee2019@gmail.com',
+    phoneDisplay: '0784 240 007',
+    phoneHref: 'tel:+250784240007',
+    photoSrc: '/images/admin/uwiragiye-consolee.jpg',
+  },
+  {
+    id: 'patron',
+    name: 'MUHAYIMANA Isaac',
+    role: { en: 'Patron', rw: 'Patron (Ushinzwe Abahungu)' },
+    email: 'muhayimanai19@gmail.com',
+    phoneDisplay: '0796 036 060',
+    phoneHref: 'tel:+250796036060',
+    photoSrc: '/images/admin/muhayimana-isaac.jpg',
+  },
+  {
+    id: 'matron',
+    name: 'NIYOGUSHIMWA Alice',
+    role: { en: 'Matron', rw: 'Matron (Ushinzwe Abakobwa)' },
+    email: 'niyogushimwaalice2@gmail.com',
+    phoneDisplay: '0793 380 841',
+    phoneHref: 'tel:+250793380841',
+    photoSrc: '/images/admin/niyogushimwa-alice.jpg',
+  },
+  {
+    id: 'dos',
+    name: 'Dusengimana Samson',
+    role: { en: 'Director of Studies (DOS)', rw: 'Ushinzwe Amasomo (DOS)' },
+    email: 'dusamson37@gmail.com',
+    phoneDisplay: '0786 195 767',
+    phoneHref: 'tel:+250786195767',
+    photoSrc: '/images/admin/dusengimana-samson.jpg',
   },
 ];
 

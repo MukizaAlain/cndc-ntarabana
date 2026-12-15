@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Cross, GraduationCap, Users } from 'lucide-react';
 import { HISTORY_SECTIONS } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { SchoolAdministration } from '../components/SchoolAdministration';
 
 export const AboutPage: React.FC = () => {
   const { t } = useLanguage();
@@ -212,6 +213,9 @@ export const AboutPage: React.FC = () => {
           </div>
         </aside>
       </section>
+
+      {/* School Administration Team */}
+      <SchoolAdministration />
     </div>
   );
 };
