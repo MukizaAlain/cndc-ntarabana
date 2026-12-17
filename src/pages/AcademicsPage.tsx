@@ -3,31 +3,30 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Phone, ArrowRight, Layers, Compass } from 'lucide-react';
 import { ACADEMIC_PROGRAMS, SCHOOL_INFO } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PageHeader } from '../components/PageHeader';
 
 export const AcademicsPage: React.FC = () => {
   const { t } = useLanguage();
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'ADVANCED LEVEL · S4, S5 & S6', rw: 'ICYICIRO CYA KABIRI · S4, S5 & S6' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({
-              en: 'Academics & Learning Pathways',
-              rw: 'Amasomo n’Amashami (Learning Pathways)',
-            })}
-          </h1>
-          <p className="text-slate-200 max-w-3xl text-base sm:text-lg">
-            {t({
-              en: 'Dedicated exclusively to Upper Secondary (Advanced Level) education in Rongi Sector, Muhanga District, with a strong scientific and quantitative tradition.',
-              rw: 'CNDC Ntarabana itanga amasomo yo mu cyiciro cya kabiri cy’amashuri yisumbuye (S4, S5 na S6) mu bijyanye n’imibare, siyansi n’ubumenyi rusange.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/lab-microscope.jpeg"
+        imageAlt={t({
+          en: 'CNDC Ntarabana science students inspecting specimens under a microscope in the laboratory',
+          rw: 'Abanyeshuri ba CNDC Ntarabana mu mikoro ya siyansi bakoresha mikorosikopi muri laboratwari',
+        })}
+        imagePositionClass="object-[center_35%]"
+        eyebrow={t({ en: 'ADVANCED LEVEL · S4, S5 & S6', rw: 'ICYICIRO CYA KABIRI · S4, S5 & S6' })}
+        title={t({
+          en: 'Academics & Learning Pathways',
+          rw: 'Amasomo n’Amashami (Learning Pathways)',
+        })}
+        subtitle={t({
+          en: 'Dedicated exclusively to Upper Secondary (Advanced Level) education in Rongi Sector, Muhanga District, with a strong scientific and quantitative tradition.',
+          rw: 'CNDC Ntarabana itanga amasomo yo mu cyiciro cya kabiri cy’amashuri yisumbuye (S4, S5 na S6) mu bijyanye n’imibare, siyansi n’ubumenyi rusange.',
+        })}
+      />
 
       {/* Current Pathways & Legacy Combinations */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-8">

@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, Cross, GraduationCap, Users } from 'lucide-react'
 import { HISTORY_SECTIONS } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SchoolAdministration } from '../components/SchoolAdministration';
+import { PageHeader } from '../components/PageHeader';
 
 export const AboutPage: React.FC = () => {
   const { t } = useLanguage();
@@ -46,28 +47,26 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="pb-20">
       {/* Page Hero */}
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'HISTORY, MISSION & HERITAGE', rw: 'AMATEKA, ICYEREKEZO N’INDANGAGACIRO' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({
-              en: 'About CNDC Ntarabana',
-              rw: 'Amateka y’Ishuri rya CNDC Ntarabana',
-            })}
-          </h1>
-          <p className="text-slate-200 max-w-3xl text-base sm:text-lg">
-            {t({
-              en: 'Founded by the Diocese of Kabgayi on February 2, 2009 and partnered with the Government of Rwanda since February 3, 2010.',
-              rw: 'Ishuri rya Diyosezi ya Kabgayi ryatangiye ku wa 2 Gashyantare 2009 rikaba rifatanya na Leta kuva ku wa 3 Gashyantare 2010.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/campus-banner.jpeg"
+        imageAlt={t({
+          en: 'Priests celebrating Holy Mass at CNDC Ntarabana',
+          rw: 'Abapadiri batura igitambo cya Misa muri CNDC Ntarabana',
+        })}
+        imagePositionClass="object-[center_30%]"
+        eyebrow={t({ en: 'HISTORY, MISSION & HERITAGE', rw: 'AMATEKA, ICYEREKEZO N’INDANGAGACIRO' })}
+        title={t({
+          en: 'About CNDC Ntarabana',
+          rw: 'Amateka y’Ishuri rya CNDC Ntarabana',
+        })}
+        subtitle={t({
+          en: 'Founded by the Diocese of Kabgayi on February 2, 2009 and partnered with the Government of Rwanda since February 3, 2010.',
+          rw: 'Ishuri rya Diyosezi ya Kabgayi ryatangiye ku wa 2 Gashyantare 2009 rikaba rifatanya na Leta kuva ku wa 3 Gashyantare 2010.',
+        })}
+      />
 
       {/* Core Values */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
           <GraduationCap className="w-6 h-6 text-[#1E6B52] mb-3" />
           <h2 className="text-lg font-bold text-[#0F2942]">

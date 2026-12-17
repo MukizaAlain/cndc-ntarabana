@@ -37,7 +37,6 @@ export const HomePage: React.FC = () => {
   const [selectedDoc, setSelectedDoc] = useState<SchoolDocument | null>(null);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [reviews, setReviews] = useState<ReviewItem[]>(() => {
     try {
       const saved = localStorage.getItem(REVIEWS_STORAGE_KEY);
@@ -61,12 +60,12 @@ export const HomePage: React.FC = () => {
   }, [reviews]);
 
   useEffect(() => {
-    if (isPaused || HERO_SLIDES.length <= 1) return;
-    const timer = window.setInterval(() => {
+    if (HERO_SLIDES.length <= 1) return;
+    const timer = window.setTimeout(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide]);
 
   const handlePrevSlide = () => {
     setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -83,23 +82,20 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* 1. HERO SECTION (Full-bleed sliding photos inspired by ecolelespionniers.ac.rw) */}
-      <section
-        className="relative overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center text-white bg-[#091B2C] group"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
+      <section className="relative overflow-hidden min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center text-white bg-[#091B2C] group">
         {/* Sliding Photo Track */}
         <div
-          className="absolute inset-0 flex h-full transition-transform duration-700 ease-in-out"
+          className="absolute inset-0 flex h-full transition-transform duration-1000 ease-in-out"
           style={{ transform: `translateX(-${activeSlide * 100}%)` }}
         >
-          {HERO_SLIDES.map((slide, idx) => (
+          {HERO_SLIDES.map((slide) => (
             <div key={slide.src} className="w-full h-full shrink-0 relative">
               <img
                 src={slide.src}
                 alt={t(slide.alt)}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                className="w-full h-full object-cover object-center"
+                loading="eager"
+                decoding="async"
+                className={`w-full h-full object-cover ${slide.positionClass ?? 'object-center'}`}
               />
             </div>
           ))}

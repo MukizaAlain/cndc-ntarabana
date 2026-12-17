@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Tag } from 'lucide-react';
 import { NEWS_ARTICLES } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PlaceholderMedia } from '../components/PlaceholderMedia';
+import { PageHeader } from '../components/PageHeader';
 
 export const NewsDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -29,28 +30,32 @@ export const NewsDetailPage: React.FC = () => {
 
   return (
     <div className="pb-20">
-      <div className="bg-[#0F2942] text-white py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <Link
-            to="/news"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FDE68A] hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {t({ en: 'Back to News & Events', rw: 'Subira ku Makuru' })}
-          </Link>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            {t(article.title)}
-          </h1>
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
-            <span className="inline-flex items-center gap-1.5">
-              <Tag className="w-4 h-4 text-[#D9A73E]" />
-              {t(article.category)}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#D9A73E]" />
-              {t(article.date)}
-            </span>
-          </div>
+      <PageHeader
+        imageSrc={article.imageSrc ?? '/images/hero/slide-4-awards.jpeg'}
+        imageAlt={article.imageAlt ? t(article.imageAlt) : t(article.title)}
+        containerClassName="max-w-4xl"
+        sectionClassName="min-h-[300px] sm:min-h-[360px] flex items-center py-14 sm:py-20"
+        titleClassName="text-2xl sm:text-4xl font-extrabold text-white leading-tight"
+        title={t(article.title)}
+      >
+        <Link
+          to="/news"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FDE68A] hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          {t({ en: 'Back to News & Events', rw: 'Subira ku Makuru' })}
+        </Link>
+      </PageHeader>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-600 font-medium">
+          <span className="inline-flex items-center gap-1.5">
+            <Tag className="w-4 h-4 text-[#C8962E]" />
+            {t(article.category)}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-[#C8962E]" />
+            {t(article.date)}
+          </span>
         </div>
       </div>
 

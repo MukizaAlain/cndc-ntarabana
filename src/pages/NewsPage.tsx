@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { NEWS_ARTICLES } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PlaceholderMedia } from '../components/PlaceholderMedia';
+import { PageHeader } from '../components/PageHeader';
 
 export const NewsPage: React.FC = () => {
   const { t } = useLanguage();
@@ -24,22 +25,20 @@ export const NewsPage: React.FC = () => {
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'UPDATES & MILESTONES', rw: 'AMAKURU N’IBIKORWA' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({ en: 'News & School Events', rw: 'Amakuru n’Ibyabaye mu Ishuri' })}
-          </h1>
-          <p className="text-slate-200 max-w-2xl text-base sm:text-lg">
-            {t({
-              en: 'Academic milestones, leadership updates, and community highlights from CNDC Ntarabana.',
-              rw: 'Amakuru y’imyigire, ubuyobozi n’iterambere rya CNDC Ntarabana.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/staff-awards1.jpeg"
+        imageAlt={t({
+          en: 'CNDC Ntarabana students and teachers celebrating academic certificates and medals',
+          rw: 'Abanyeshuri n’abarezi ba CNDC Ntarabana bishimira impamyabumenyi n’imidari',
+        })}
+        imagePositionClass="object-[center_30%]"
+        eyebrow={t({ en: 'UPDATES & MILESTONES', rw: 'AMAKURU N’IBIKORWA' })}
+        title={t({ en: 'News & School Events', rw: 'Amakuru n’Ibyabaye mu Ishuri' })}
+        subtitle={t({
+          en: 'Academic milestones, leadership updates, and community highlights from CNDC Ntarabana.',
+          rw: 'Amakuru y’imyigire, ubuyobozi n’iterambere rya CNDC Ntarabana.',
+        })}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
         <div className="flex flex-wrap items-center gap-2 mb-8">

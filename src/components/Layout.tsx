@@ -7,19 +7,14 @@ import {
   Menu,
   X,
   Heart,
-  Sparkles,
-  ArrowRight,
 } from 'lucide-react';
 import { SchoolCrest } from './SchoolCrest';
 import { SCHOOL_INFO, UI_TEXT } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const POPUP_SESSION_KEY = 'cndc_notice_dismissed';
-
 export const Layout: React.FC = () => {
   const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -33,27 +28,6 @@ export const Layout: React.FC = () => {
     }
     window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    try {
-      const dismissed = sessionStorage.getItem(POPUP_SESSION_KEY);
-      if (!dismissed) {
-        const timer = window.setTimeout(() => setShowPopup(true), 600);
-        return () => window.clearTimeout(timer);
-      }
-    } catch {
-      // ignore sessionStorage error
-    }
-  }, []);
-
-  const dismissPopup = () => {
-    setShowPopup(false);
-    try {
-      sessionStorage.setItem(POPUP_SESSION_KEY, '1');
-    } catch {
-      // ignore
-    }
-  };
 
   const navItems = [
     { to: '/', label: UI_TEXT.nav.home },
@@ -330,60 +304,6 @@ export const Layout: React.FC = () => {
           </div>
         </div>
       </footer>
-
-      {/* Upcoming Event / Academic Notice Modal */}
-      {showPopup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="welcome-notice-title"
-        >
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden border border-slate-200">
-            <div className="bg-gradient-to-r from-[#0F2942] to-[#1E6B52] px-6 py-5 text-white flex items-start justify-between gap-3 shrink-0">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FDE68A]">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {t(UI_TEXT.popup.badge)}
-                </span>
-                <h3 id="welcome-notice-title" className="text-lg sm:text-xl font-bold mt-1 text-white">
-                  {t(UI_TEXT.popup.title)}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={dismissPopup}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition shrink-0"
-                aria-label={t(UI_TEXT.popup.close)}
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-5 overflow-y-auto">
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {t(UI_TEXT.popup.body)}
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/academics"
-                  onClick={dismissPopup}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F2942] text-white text-sm font-semibold hover:bg-[#163A5F] transition"
-                >
-                  {t(UI_TEXT.popup.ctaPrimary)}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a
-                  href={SCHOOL_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition"
-                >
-                  <Phone className="w-4 h-4 text-[#1E6B52]" />
-                  {t(UI_TEXT.popup.ctaContact)}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

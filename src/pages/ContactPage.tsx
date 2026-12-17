@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Clock, Cross, MapPin, Phone, Send } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PageHeader } from '../components/PageHeader';
 
 export const ContactPage: React.FC = () => {
   const { t } = useLanguage();
@@ -21,22 +22,19 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'GET IN TOUCH', rw: 'TWANDIKIRE CYANGWA UDUSURE' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({ en: 'Contact CNDC Ntarabana', rw: 'Kuvugana na CNDC Ntarabana' })}
-          </h1>
-          <p className="text-slate-200 max-w-2xl text-base sm:text-lg">
-            {t({
-              en: 'Reach our administration in Rongi Sector, Muhanga District for admissions, academic pathways, term fees, or partnership inquiries.',
-              rw: 'Vugana n’ubuyobozi bw’ishuri mu Murenge wa Rongi, Akarere ka Muhanga ku bijyanye no kwiyandikisha, amashami, amafaranga y’ishuri cyangwa ubufatanye.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/campus-courtyard.jpeg"
+        imageAlt={t({
+          en: 'Main entrance gate of CNDC Ntarabana in Rongi Sector',
+          rw: 'Irembo rikuru rya CNDC Ntarabana mu Murenge wa Rongi',
+        })}
+        eyebrow={t({ en: 'GET IN TOUCH', rw: 'TWANDIKIRE CYANGWA UDUSURE' })}
+        title={t({ en: 'Contact CNDC Ntarabana', rw: 'Kuvugana na CNDC Ntarabana' })}
+        subtitle={t({
+          en: 'Reach our administration in Rongi Sector, Muhanga District for admissions, academic pathways, term fees, or partnership inquiries.',
+          rw: 'Vugana n’ubuyobozi bw’ishuri mu Murenge wa Rongi, Akarere ka Muhanga ku bijyanye no kwiyandikisha, amashami, amafaranga y’ishuri cyangwa ubufatanye.',
+        })}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid lg:grid-cols-12 gap-8">
         {/* Contact Details */}

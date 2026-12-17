@@ -5,6 +5,7 @@ export type Bilingual<T = string> = Record<Lang, T>;
 export interface HeroSlide {
   src: string;
   alt: Bilingual;
+  positionClass?: string;
 }
 
 export interface AdminMember {
@@ -225,10 +226,10 @@ export const UI_TEXT = {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    src: '/images/hero/slide-1-campus.jpeg',
+    src: '/images/gallery/campus-courtyard.jpeg',
     alt: {
-      en: 'Hillside view of CNDC Ntarabana chapel and academic blocks in Muhanga District',
-      rw: 'Kiliziya y’ishuri n’inyubako za CNDC Ntarabana mu Karere ka Muhanga',
+      en: 'CNDC Ntarabana campus courtyard, basketball court, classroom block, and Marian shrine',
+      rw: 'Ikigo cya CNDC Ntarabana, ikibuga, inyubako z’amashuri n’ingoro ya Bikira Mariya',
     },
   },
   {
@@ -237,6 +238,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       en: 'CNDC Ntarabana students performing traditional Rwandan drums and cultural celebration',
       rw: 'Abanyeshuri ba CNDC Ntarabana mu birori by’umuco nyarwanda bavuza ingoma',
     },
+    positionClass: 'object-[center_25%]',
   },
   {
     src: '/images/hero/slide-3-lab.jpeg',
@@ -244,6 +246,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       en: 'CNDC Ntarabana science students conducting microscope experiments in the laboratory',
       rw: 'Abanyeshuri ba CNDC Ntarabana mu mikoro ya siyansi bakoresha mikorosikopi muri laboratwari',
     },
+    positionClass: 'object-[center_25%]',
   },
   {
     src: '/images/hero/slide-4-awards.jpeg',
@@ -251,6 +254,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       en: 'CNDC Ntarabana students and teachers celebrating academic certificates and medals',
       rw: 'Abanyeshuri n’abarezi ba CNDC Ntarabana bishimira impamyabumenyi n’imidari',
     },
+    positionClass: 'object-[center_30%]',
   },
   {
     src: '/images/hero/slide-5-assembly.jpeg',
@@ -258,6 +262,38 @@ export const HERO_SLIDES: HeroSlide[] = [
       en: 'Full student body gathered on the stone amphitheater steps at CNDC Ntarabana',
       rw: 'Abanyeshuri bose ba CNDC Ntarabana bateraniye hamwe mu kigo',
     },
+  },
+  {
+    src: '/images/gallery/culture-2.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana students performing traditional Rwandan cultural dance in white attire',
+      rw: 'Abanyeshuri ba CNDC Ntarabana babyina imbyino gakondo nyarwanda mu myambaro y’umweru',
+    },
+    positionClass: 'object-[center_25%]',
+  },
+  {
+    src: '/images/gallery/faith-mass.jpeg',
+    alt: {
+      en: 'Priests celebrating Holy Mass at CNDC Ntarabana',
+      rw: 'Abapadiri batura igitambo cya Misa muri CNDC Ntarabana',
+    },
+    positionClass: 'object-[center_30%]',
+  },
+  {
+    src: '/images/gallery/staff-awards1.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana priests and teaching staff holding certificates of recognition',
+      rw: 'Abapadiri n’abarezi ba CNDC Ntarabana bafite impamyabushobozi n’ishimwe',
+    },
+    positionClass: 'object-[center_25%]',
+  },
+  {
+    src: '/images/gallery/culture-3.jpeg',
+    alt: {
+      en: 'CNDC Ntarabana students dancing in traditional white umushanana attire',
+      rw: 'Abanyeshuri ba CNDC Ntarabana babyina mu myambaro gakondo y’umweru',
+    },
+    positionClass: 'object-[center_25%]',
   },
 ];
 

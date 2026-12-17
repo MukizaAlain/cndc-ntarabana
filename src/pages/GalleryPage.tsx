@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PageHeader } from '../components/PageHeader';
 
 export const GalleryPage: React.FC = () => {
   const { t } = useLanguage();
@@ -26,22 +27,20 @@ export const GalleryPage: React.FC = () => {
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'CAMPUS VISUALS', rw: 'AMAFOTO Y’IKIGO' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({ en: 'Photo Gallery', rw: 'Urwibutso rw’Amafoto' })}
-          </h1>
-          <p className="text-slate-200 max-w-2xl text-base sm:text-lg">
-            {t({
-              en: 'Life at CNDC Ntarabana — campus, science labs, faith, culture, sports, and student life.',
-              rw: 'Ubuzima muri CNDC Ntarabana — ikigo, laboratwari, ukwemera, umuco, siporo n’imyigire.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/New folder00000/WhatsApp Image 2026-12-10 at 10.10.19.jpeg"
+        imageAlt={t({
+          en: 'CNDC Ntarabana student body gathered on the stone amphitheater steps',
+          rw: 'Abanyeshuri ba CNDC Ntarabana bateraniye hamwe mu kigo',
+        })}
+        imagePositionClass="object-[center_35%]"
+        eyebrow={t({ en: 'CAMPUS VISUALS', rw: 'AMAFOTO Y’IKIGO' })}
+        title={t({ en: 'Photo Gallery', rw: 'Urwibutso rw’Amafoto' })}
+        subtitle={t({
+          en: 'Life at CNDC Ntarabana — campus, science labs, faith, culture, sports, and student life.',
+          rw: 'Ubuzima muri CNDC Ntarabana — ikigo, laboratwari, ukwemera, umuco, siporo n’imyigire.',
+        })}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
         {/* Category Filter Pills */}

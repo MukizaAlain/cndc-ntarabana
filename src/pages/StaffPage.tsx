@@ -3,28 +3,27 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Shield, Users } from 'lucide-react';
 import { CURRENT_HEAD_LEADER, PAST_PRIEST_LEADERS, SCHOOL_INFO } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PageHeader } from '../components/PageHeader';
 
 export const StaffPage: React.FC = () => {
   const { t } = useLanguage();
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'GOVERNANCE & STEWARDSHIP', rw: 'UBUYOBOZI BW’ISHURI' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({ en: 'School Leadership & Team', rw: 'Abayobozi n’Abakozi b’Ishuri' })}
-          </h1>
-          <p className="text-slate-200 max-w-3xl text-base sm:text-lg">
-            {t({
-              en: 'Founded by the Diocese of Kabgayi, CNDC Ntarabana has been led continuously by priests appointed to nurture knowledge, discipline, and Christian values.',
-              rw: 'Nk’ishuri ryashinzwe na Diyosezi ya Kabgayi, CNDC Ntarabana yayobowe n’abapadiri kuva mu 2009 kugeza uyu munsi.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/staff-awards1.jpeg"
+        imageAlt={t({
+          en: 'CNDC Ntarabana priests and teaching staff holding certificates',
+          rw: 'Abapadiri n’abarezi ba CNDC Ntarabana bafite impamyabushobozi',
+        })}
+        imagePositionClass="object-[center_25%]"
+        eyebrow={t({ en: 'GOVERNANCE & STEWARDSHIP', rw: 'UBUYOBOZI BW’ISHURI' })}
+        title={t({ en: 'School Leadership & Team', rw: 'Abayobozi n’Abakozi b’Ishuri' })}
+        subtitle={t({
+          en: 'Founded by the Diocese of Kabgayi, CNDC Ntarabana has been led continuously by priests appointed to nurture knowledge, discipline, and Christian values.',
+          rw: 'Nk’ishuri ryashinzwe na Diyosezi ya Kabgayi, CNDC Ntarabana yayobowe n’abapadiri kuva mu 2009 kugeza uyu munsi.',
+        })}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-12">
         {/* Current Head Highlight */}

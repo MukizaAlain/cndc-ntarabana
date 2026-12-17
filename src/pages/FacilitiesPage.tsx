@@ -3,28 +3,26 @@ import { Check } from 'lucide-react';
 import { FACILITIES_LIST } from '../data/schoolData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PlaceholderMedia } from '../components/PlaceholderMedia';
+import { PageHeader } from '../components/PageHeader';
 
 export const FacilitiesPage: React.FC = () => {
   const { t } = useLanguage();
 
   return (
     <div className="pb-20">
-      <section className="bg-[#0F2942] text-white py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#D9A73E]">
-            {t({ en: 'CAMPUS & BOARDING LIFE', rw: 'IKIGO N’UBUZIMA BW’ABANYESHURI' })}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
-            {t({ en: 'School Facilities & Campus Life', rw: 'Ibikorwaremezo n’Imibereho mu Kigo' })}
-          </h1>
-          <p className="text-slate-200 max-w-3xl text-base sm:text-lg">
-            {t({
-              en: 'Supporting 476 boarding students in Rongi Sector, Muhanga District with structured study spaces, residential care, Christian formation, and ongoing campus development.',
-              rw: 'Ikigo gifasha abanyeshuri 476 biga baba mu kigo mu Murenge wa Rongi, Akarere ka Muhanga, mu nyigisho za siyansi, uburere bwa gikirisitu n’imibereho myiza.',
-            })}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        imageSrc="/images/gallery/sports-volleyball-girls.jpeg"
+        imageAlt={t({
+          en: 'CNDC Ntarabana campus courtyard, classroom block, basketball court, and Marian shrine',
+          rw: 'Ikibuga, inyubako z’amashuri n’ingoro ya Bikira Mariya mu kigo cya CNDC Ntarabana',
+        })}
+        eyebrow={t({ en: 'CAMPUS & BOARDING LIFE', rw: 'IKIGO N’UBUZIMA BW’ABANYESHURI' })}
+        title={t({ en: 'School Facilities & Campus Life', rw: 'Ibikorwaremezo n’Imibereho mu Kigo' })}
+        subtitle={t({
+          en: 'Supporting 476 boarding students in Rongi Sector, Muhanga District with structured study spaces, residential care, Christian formation, and ongoing campus development.',
+          rw: 'Ikigo gifasha abanyeshuri 476 biga baba mu kigo mu Murenge wa Rongi, Akarere ka Muhanga, mu nyigisho za siyansi, uburere bwa gikirisitu n’imibereho myiza.',
+        })}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
