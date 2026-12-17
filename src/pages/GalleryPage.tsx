@@ -28,7 +28,7 @@ export const GalleryPage: React.FC = () => {
   return (
     <div className="pb-20">
       <PageHeader
-        imageSrc="/New folder00000/WhatsApp Image 2026-12-10 at 10.10.19.jpeg"
+        imageSrc="/images/gallery/culture-2.jpeg"
         imageAlt={t({
           en: 'CNDC Ntarabana student body gathered on the stone amphitheater steps',
           rw: 'Abanyeshuri ba CNDC Ntarabana bateraniye hamwe mu kigo',
